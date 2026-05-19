@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
@@ -7,1084 +7,1093 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#0f2137">
 <title>Vakeel Saathi</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f4f2ed;--s:#fff;--s2:#edeae2;--bd:#ddd8cc;--t:#1a1a1a;--t2:#5a5550;--t3:#9a9590;--ac:#0f2137;--ac2:#1a3a5c;--ac3:#2a5a8c;--gold:#b8860b;--gl:#f0d080;--grn:#1e7a45;--grnb:#eaf5ee;--red:#c0392b;--redb:#fdecea;--org:#c85a00;--orgb:#fff0e4;--r:14px;--rs:10px}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;overflow:hidden;font-family:'Noto Sans',sans-serif;background:var(--bg);color:var(--t);font-size:15px}
-.screen{display:none;height:100vh;flex-direction:column}
-.screen.active{display:flex}
-/* LOADING */
-#ls{position:fixed;inset:0;background:var(--ac);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;transition:opacity .4s}
-#ls.hide{opacity:0;pointer-events:none}
-.sp{width:34px;height:34px;border:3px solid rgba(255,255,255,.15);border-top-color:var(--gl);border-radius:50%;animation:spin .8s linear infinite;margin-top:24px}
+:root{
+  --bg:#f0ede6;--card:#fff;--card2:#f7f4ef;--border:#e0dbd0;
+  --text:#1a1a1a;--text2:#666;--text3:#999;
+  --navy:#0f2137;--blue:#1a4a8c;--blue2:#2a6dd9;
+  --gold:#c8960a;--goldbg:#fef9ec;
+  --green:#1a7a45;--greenbg:#edf7f2;
+  --red:#d63030;--redbg:#fdf0f0;
+  --orange:#c85a00;--orangebg:#fff4ec;
+  --radius:12px;--radius-sm:8px;
+  --shadow:0 1px 8px rgba(0,0,0,0.08);
+}
+html,body{height:100%;font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);font-size:15px}
+body{display:flex;flex-direction:column;overflow:hidden}
+
+/* ── LOADING ── */
+#loading{position:fixed;inset:0;background:var(--navy);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;transition:opacity .35s}
+#loading.out{opacity:0;pointer-events:none}
+#loading .logo{font-size:52px;margin-bottom:12px}
+#loading h1{color:#f0d060;font-size:22px;font-weight:700;letter-spacing:.5px}
+#loading p{color:rgba(255,255,255,.4);font-size:13px;margin-top:6px}
+#loading .spin{width:30px;height:30px;border:3px solid rgba(255,255,255,.15);border-top-color:#f0d060;border-radius:50%;animation:spin .8s linear infinite;margin-top:24px}
 @keyframes spin{to{transform:rotate(360deg)}}
-/* AUTH */
-#as{background:linear-gradient(170deg,#0f2137 0%,#091525 60%,#161630 100%);align-items:center;justify-content:center;padding:1.25rem;overflow-y:auto}
-.ac{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:1.75rem;width:100%;max-width:400px}
-.alogo{text-align:center;margin-bottom:1.5rem}
-.alogo h1{font-family:'Noto Serif',serif;color:var(--gl);font-size:26px;font-weight:700;margin-top:8px}
-.alogo p{color:rgba(255,255,255,.4);font-size:12px;margin-top:3px}
-.atabs{display:flex;background:rgba(0,0,0,.3);border-radius:10px;padding:3px;margin-bottom:1.25rem;gap:3px}
-.atab{flex:1;padding:8px;border-radius:8px;border:none;background:none;color:rgba(255,255,255,.45);font-size:13px;cursor:pointer;font-family:inherit;transition:all .2s}
-.atab.on{background:rgba(255,255,255,.12);color:#fff;font-weight:500}
-.fld{margin-bottom:11px}
-.fld label{display:block;color:rgba(255,255,255,.5);font-size:12px;margin-bottom:4px}
-.fld input{width:100%;padding:11px 13px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:10px;color:#fff;font-size:15px;font-family:inherit;outline:none;transition:border .2s}
-.fld input:focus{border-color:var(--gl)}
-.fld input::placeholder{color:rgba(255,255,255,.22)}
-.abtn{width:100%;padding:13px;border:none;border-radius:10px;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;transition:opacity .2s;margin-top:3px}
-.abtn:active{opacity:.85}.abtn:disabled{opacity:.45;cursor:default}
-.abtn.gold{background:var(--gl);color:#0f2137}
-.abtn.google{background:#fff;color:#1a1a1a;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:10px}
-.divider{display:flex;align-items:center;gap:10px;margin:12px 0}
-.divider span{color:rgba(255,255,255,.25);font-size:12px;white-space:nowrap}
-.divider::before,.divider::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.12)}
-.aerr{color:#ff8888;font-size:13px;text-align:center;margin-top:8px;min-height:18px}
-.ahint{color:rgba(255,255,255,.28);font-size:11px;text-align:center;margin-top:10px;line-height:1.6}
-/* SETUP */
-#ss{background:linear-gradient(170deg,#0f2137,#091525);align-items:center;justify-content:center;padding:1.25rem;overflow-y:auto}
-.sc2{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:1.75rem;width:100%;max-width:400px}
-.sc2 h2{font-family:'Noto Serif',serif;color:var(--gl);font-size:20px;text-align:center;margin-bottom:5px}
-.sc2 .sub{color:rgba(255,255,255,.4);font-size:13px;text-align:center;margin-bottom:1.25rem}
-.rgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1.25rem}
-.rc{border:1.5px solid rgba(255,255,255,.12);border-radius:14px;padding:15px 10px;text-align:center;cursor:pointer;transition:all .2s;background:rgba(255,255,255,.03)}
-.rc.on{border-color:var(--gl);background:rgba(240,208,128,.1)}
-.rc .ri{font-size:30px;margin-bottom:6px}
-.rc .rl{color:rgba(255,255,255,.8);font-size:14px;font-weight:500}
-.rc .rs2{color:rgba(255,255,255,.33);font-size:11px;margin-top:2px}
-.codebox{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:12px;margin-bottom:11px}
-.codebox label{color:rgba(255,255,255,.5);font-size:12px;display:block;margin-bottom:4px}
-.codebox input{width:100%;background:none;border:none;color:#fff;font-size:22px;font-family:monospace;letter-spacing:6px;outline:none;text-align:center}
-/* MAIN */
-#ma{background:var(--bg)}
-.tb{background:var(--ac);padding:13px 15px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
-.tb-l h1{font-family:'Noto Serif',serif;color:#fff;font-size:17px}
-.tb-l p{color:rgba(255,255,255,.45);font-size:11px;margin-top:1px;display:flex;align-items:center;gap:5px}
-.sd{width:7px;height:7px;border-radius:50%;flex-shrink:0;transition:background .3s}
-.sd.ok{background:#4caf50}.sd.err{background:#f44336}.sd.syncing{background:#f0c040;animation:pulse 1s infinite}
+
+/* ── SCREENS ── */
+.screen{display:none;flex-direction:column;height:100vh;overflow:hidden}
+.screen.active{display:flex}
+
+/* ── AUTH SCREEN ── */
+#auth-screen{background:linear-gradient(160deg,#0f2137 0%,#0a1828 55%,#111828 100%);justify-content:center;align-items:center;padding:20px;overflow-y:auto}
+.auth-box{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:28px 24px;width:100%;max-width:400px}
+.auth-logo{text-align:center;margin-bottom:24px}
+.auth-logo .icon{font-size:44px}
+.auth-logo h1{color:#f0d060;font-family:'Inter',sans-serif;font-size:22px;font-weight:700;margin-top:8px}
+.auth-logo p{color:rgba(255,255,255,.38);font-size:12px;margin-top:3px}
+.auth-tabs{display:flex;background:rgba(0,0,0,.3);border-radius:10px;padding:3px;margin-bottom:20px}
+.auth-tab{flex:1;padding:9px;border-radius:8px;border:none;background:none;color:rgba(255,255,255,.4);font-size:13px;font-weight:500;cursor:pointer;font-family:inherit;transition:all .2s}
+.auth-tab.active{background:rgba(255,255,255,.12);color:#fff}
+.auth-form{display:none}.auth-form.active{display:block}
+.field{margin-bottom:13px}
+.field label{display:block;color:rgba(255,255,255,.5);font-size:12px;font-weight:500;margin-bottom:5px}
+.field input{width:100%;padding:12px 14px;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.12);border-radius:10px;color:#fff;font-size:15px;font-family:inherit;outline:none}
+.field input:focus{border-color:#f0d060}
+.field input::placeholder{color:rgba(255,255,255,.2)}
+.auth-btn{width:100%;padding:13px;border:none;border-radius:10px;font-size:15px;font-weight:600;font-family:inherit;cursor:pointer;margin-top:4px}
+.auth-btn.primary{background:#f0d060;color:#0f2137}
+.auth-btn.google{background:#fff;color:#1a1a1a;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:10px}
+.auth-btn:disabled{opacity:.5;cursor:default}
+.divider-line{display:flex;align-items:center;gap:10px;margin:14px 0}
+.divider-line span{color:rgba(255,255,255,.25);font-size:12px}
+.divider-line::before,.divider-line::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.1)}
+.auth-error{color:#ff8080;font-size:13px;text-align:center;margin-top:10px;min-height:18px}
+
+/* ── SETUP SCREEN ── */
+#setup-screen{background:linear-gradient(160deg,#0f2137,#0a1828);justify-content:center;align-items:center;padding:20px;overflow-y:auto}
+.setup-box{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:28px 24px;width:100%;max-width:400px}
+.setup-box h2{color:#f0d060;font-size:19px;font-weight:700;text-align:center;margin-bottom:5px}
+.setup-box .sub{color:rgba(255,255,255,.38);font-size:13px;text-align:center;margin-bottom:22px}
+.role-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+.role-card{border:1.5px solid rgba(255,255,255,.12);border-radius:14px;padding:16px 10px;text-align:center;cursor:pointer;background:rgba(255,255,255,.03);transition:all .2s}
+.role-card.selected{border-color:#f0d060;background:rgba(240,208,96,.1)}
+.role-card .r-icon{font-size:28px;margin-bottom:6px}
+.role-card .r-name{color:rgba(255,255,255,.8);font-size:14px;font-weight:600}
+.role-card .r-sub{color:rgba(255,255,255,.3);font-size:11px;margin-top:2px}
+.code-field{background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.12);border-radius:10px;padding:12px 14px;margin-bottom:13px;display:none}
+.code-field label{color:rgba(255,255,255,.45);font-size:12px;display:block;margin-bottom:5px}
+.code-field input{width:100%;background:none;border:none;color:#fff;font-size:22px;font-family:monospace;letter-spacing:6px;outline:none;text-align:center}
+.setup-error{color:#ff8080;font-size:13px;text-align:center;margin-top:10px;min-height:18px}
+
+/* ── MAIN APP ── */
+#main-screen{background:var(--bg)}
+
+/* TOP BAR */
+.topbar{background:var(--navy);padding:14px 16px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.topbar-left h1{color:#fff;font-size:17px;font-weight:700;letter-spacing:.2px}
+.topbar-left .tb-sub{color:rgba(255,255,255,.45);font-size:11px;margin-top:1px;display:flex;align-items:center;gap:5px}
+.sync-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.sync-dot.ok{background:#4caf50}.sync-dot.err{background:#f44336}.sync-dot.loading{background:#f0c040;animation:pulse 1s infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
-.rbadge{font-size:11px;padding:3px 10px;border-radius:20px;font-weight:500}
-.rbadge.sr{background:rgba(240,208,128,.2);color:var(--gl);border:1px solid rgba(240,208,128,.3)}
-.rbadge.jr{background:rgba(255,255,255,.1);color:rgba(255,255,255,.7)}
-.ib{background:rgba(255,255,255,.1);border:none;color:#fff;width:33px;height:33px;border-radius:8px;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center}
-.offb{background:#c85a00;color:#fff;text-align:center;font-size:12px;padding:5px;display:none;flex-shrink:0}
-.offb.sh{display:block}
-.pg{flex:1;overflow-y:auto;overflow-x:hidden;padding:13px 13px 90px;-webkit-overflow-scrolling:touch;display:none;height:calc(100vh - 110px)}
-.pg.active{display:block}
-.bn{background:var(--s);border-top:1px solid var(--bd);display:flex;position:fixed;bottom:0;left:0;right:0;z-index:100;padding-bottom:env(safe-area-inset-bottom,0)}
-.nb{flex:1;display:flex;flex-direction:column;align-items:center;padding:7px 2px;border:none;background:none;color:var(--t3);font-size:10px;gap:3px;cursor:pointer;font-family:inherit;transition:color .15s}
-.nb.on{color:var(--ac)}.ni{font-size:20px}
+.topbar-right{display:flex;align-items:center;gap:8px}
+.role-pill{font-size:11px;padding:3px 10px;border-radius:20px;font-weight:600}
+.role-pill.senior{background:rgba(240,208,96,.18);color:#f0d060;border:1px solid rgba(240,208,96,.3)}
+.role-pill.junior{background:rgba(255,255,255,.1);color:rgba(255,255,255,.7)}
+.icon-btn{background:rgba(255,255,255,.1);border:none;color:#fff;width:34px;height:34px;border-radius:8px;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center}
+.offline-bar{background:#c85a00;color:#fff;font-size:12px;text-align:center;padding:5px;display:none;flex-shrink:0}
+.offline-bar.show{display:block}
+
+/* PAGE CONTENT */
+.page-wrap{flex:1;overflow:hidden;position:relative}
+.page{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding:16px 14px 80px;display:none;-webkit-overflow-scrolling:touch}
+.page.active{display:block}
+
+/* BOTTOM NAV */
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--border);display:flex;z-index:200;padding-bottom:env(safe-area-inset-bottom,0)}
+.nav-item{flex:1;display:flex;flex-direction:column;align-items:center;padding:8px 2px 6px;border:none;background:none;color:var(--text3);font-size:10px;gap:3px;cursor:pointer;font-family:inherit;transition:color .15s;min-width:0}
+.nav-item.active{color:var(--navy)}
+.nav-icon{font-size:21px;line-height:1}
+
+/* SECTION HEADER */
+.page-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.page-title{font-size:20px;font-weight:700;color:var(--navy)}
+.add-btn{background:var(--navy);color:#fff;border:none;border-radius:10px;padding:9px 16px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:5px}
+
+/* SEARCH */
+.search-wrap{position:relative;margin-bottom:12px}
+.search-wrap input{width:100%;padding:11px 14px 11px 38px;border:1.5px solid var(--border);border-radius:10px;font-size:14px;font-family:inherit;background:var(--card);color:var(--text);outline:none}
+.search-wrap input:focus{border-color:var(--blue)}
+.search-wrap::before{content:'🔍';position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:14px}
+
+/* FILTER TABS */
+.filter-tabs{display:flex;background:var(--card2);border-radius:10px;padding:3px;margin-bottom:14px;gap:2px}
+.filter-tab{flex:1;padding:7px 4px;border-radius:8px;border:none;background:none;font-size:12px;font-weight:500;font-family:inherit;color:var(--text2);cursor:pointer;white-space:nowrap;transition:all .18s}
+.filter-tab.active{background:var(--card);color:var(--navy);font-weight:600;box-shadow:0 1px 4px rgba(0,0,0,.1)}
+
 /* CARDS */
-.card{background:var(--s);border:1px solid var(--bd);border-radius:var(--r);padding:13px;margin-bottom:10px;box-shadow:0 1px 8px rgba(0,0,0,.06)}
-.shd{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
-.shd h2{font-family:'Noto Serif',serif;font-size:18px;color:var(--ac)}
-.badd{background:var(--ac);color:#fff;border:none;border-radius:10px;padding:8px 14px;font-size:13px;cursor:pointer;font-family:inherit;font-weight:500;display:flex;align-items:center;gap:5px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px;margin-bottom:10px;box-shadow:var(--shadow)}
+
 /* CASE CARD */
-.cc{background:var(--s);border:1px solid var(--bd);border-radius:var(--r);padding:13px;margin-bottom:9px;box-shadow:0 1px 8px rgba(0,0,0,.06);position:relative;overflow:hidden}
-.cc::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;border-radius:3px 0 0 3px}
-.cc.active::before{background:var(--ac3)}.cc.urgent::before{background:var(--red)}.cc.closed::before{background:var(--t3)}
-.cno{font-size:11px;color:var(--t3);margin-bottom:2px}
-.ctit{font-weight:600;font-size:15px;color:var(--ac);line-height:1.3}
-.csub{font-size:12px;color:var(--t2);margin-top:2px}
-.chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
-.chip{background:var(--s2);border:1px solid var(--bd);border-radius:20px;padding:4px 9px;font-size:11px;color:var(--t2)}
-.chip.nx{background:var(--orgb);color:var(--org);border-color:#f0c090}
-.chip.td{background:var(--redb);color:var(--red);border-color:#f0b0b0;font-weight:600}
-.chip.up{background:var(--grnb);color:var(--grn);border-color:#a0d8b0}
-.chip.prev{background:var(--s2);color:var(--t2)}
-.cas{display:flex;gap:6px;margin-top:10px;padding-top:10px;border-top:1px solid var(--bd)}
-.bs{flex:1;padding:7px 5px;border-radius:8px;border:1px solid var(--bd);background:var(--s2);color:var(--t);font-size:12px;cursor:pointer;text-align:center;font-family:inherit;transition:opacity .15s;white-space:nowrap}
-.bs:active{opacity:.7}
-.bs.pr{background:var(--ac);color:#fff;border-color:var(--ac)}
-.bs.gr{background:var(--grnb);color:var(--grn);border-color:#a0d8b0}
-.bs.rd{background:var(--redb);color:var(--red);border-color:#f0a0a0}
-.bs.go{background:#fdf6e3;color:var(--gold);border-color:#e0c060}
-.tabs{display:flex;background:var(--s2);border-radius:10px;padding:3px;margin-bottom:12px;gap:2px;overflow-x:auto}
-.tbtn{flex:1;padding:7px 3px;border-radius:8px;border:none;background:none;font-size:12px;font-family:inherit;color:var(--t2);cursor:pointer;transition:all .2s;white-space:nowrap;min-width:fit-content}
-.tbtn.on{background:var(--s);color:var(--ac);font-weight:500;box-shadow:0 1px 4px rgba(0,0,0,.08)}
-.sw{position:relative;margin-bottom:11px}
-.sw input{width:100%;padding:10px 12px 10px 35px;border:1px solid var(--bd);border-radius:10px;font-size:14px;font-family:inherit;background:var(--s);color:var(--t);outline:none}
-.sw::before{content:'🔍';position:absolute;left:11px;top:50%;transform:translateY(-50%);font-size:13px}
+.case-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px;margin-bottom:10px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.case-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3.5px}
+.case-card.active::before{background:var(--blue2)}
+.case-card.urgent::before{background:var(--red)}
+.case-card.closed::before{background:var(--text3)}
+.case-number{font-size:11px;color:var(--text3);font-weight:500;margin-bottom:3px;display:flex;align-items:center;justify-content:space-between}
+.case-title{font-size:15px;font-weight:700;color:var(--navy);line-height:1.3;margin-bottom:3px}
+.case-info{font-size:12px;color:var(--text2);margin-bottom:10px}
+.date-row{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}
+.date-chip{display:flex;align-items:center;gap:4px;padding:5px 10px;border-radius:20px;font-size:11px;font-weight:500;border:1px solid}
+.date-chip.prev{background:var(--card2);color:var(--text2);border-color:var(--border)}
+.date-chip.next{background:var(--orangebg);color:var(--orange);border-color:#f5c080}
+.date-chip.today{background:var(--redbg);color:var(--red);border-color:#f0b0b0;font-weight:700}
+.date-chip.no-date{background:var(--card2);color:var(--text3);border-color:var(--border)}
+.case-note{font-size:12px;color:var(--text2);background:var(--card2);border-radius:var(--radius-sm);padding:8px 10px;margin-bottom:10px;line-height:1.5}
+.case-actions{display:flex;gap:7px;padding-top:10px;border-top:1px solid var(--border)}
+.action-btn{flex:1;padding:8px 6px;border-radius:8px;border:1.5px solid;font-size:12px;font-weight:500;cursor:pointer;text-align:center;font-family:inherit}
+.action-btn.view{background:var(--card2);color:var(--navy);border-color:var(--border)}
+.action-btn.update{background:var(--greenbg);color:var(--green);border-color:#a8dfc0}
+.action-btn.edit{background:var(--card2);color:var(--text);border-color:var(--border)}
+.action-btn.delete{background:var(--redbg);color:var(--red);border-color:#f0b0b0}
+.updated-by{font-size:10px;color:var(--text3);font-style:italic}
+
+/* EMPTY STATE */
+.empty-state{text-align:center;padding:48px 20px;color:var(--text3)}
+.empty-icon{font-size:48px;margin-bottom:12px}
+.empty-state p{font-size:14px;line-height:1.5}
+
 /* MODAL */
-.ov{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:300;display:none;align-items:flex-end}
-.ov.op{display:flex}
-.mo{background:var(--s);border-radius:20px 20px 0 0;width:100%;max-height:90vh;overflow-y:auto;padding:1.4rem;padding-bottom:calc(1.4rem + env(safe-area-inset-bottom,0))}
-.mhd{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.2rem}
-.mhd h3{font-family:'Noto Serif',serif;font-size:18px;color:var(--ac)}
-.xb{background:var(--s2);border:none;width:30px;height:30px;border-radius:50%;font-size:14px;cursor:pointer;color:var(--t2);display:flex;align-items:center;justify-content:center}
-.fg{margin-bottom:12px}
-.fg label{display:block;font-size:12px;color:var(--t2);margin-bottom:4px;font-weight:500}
-.fg input,.fg select,.fg textarea{width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:var(--rs);font-size:15px;font-family:inherit;color:var(--t);background:var(--s);outline:none;transition:border .2s}
-.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--ac3)}
-.fg textarea{resize:vertical;min-height:80px;line-height:1.5}
-.fr{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.bf{width:100%;padding:13px;border:none;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit;background:var(--ac);color:#fff;margin-top:5px}
-.bf:active{opacity:.85}.bf:disabled{opacity:.5}
-/* CALENDAR */
-.chd{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
-.cn{background:none;border:none;font-size:20px;color:var(--ac);cursor:pointer;padding:4px 10px}
-.cm{font-weight:600;font-size:16px;color:var(--ac)}
-.cg{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
-.cdh{text-align:center;font-size:11px;color:var(--t3);padding:4px 0}
-.cd{text-align:center;padding:7px 2px;border-radius:8px;font-size:13px;cursor:pointer;position:relative;transition:background .15s}
-.cd.tdy{background:var(--ac);color:#fff;font-weight:600}
-.cd.sl{background:var(--s2);border:1px solid var(--ac3)}
-.cd.hc::after{content:'';display:block;width:5px;height:5px;background:var(--org);border-radius:50%;margin:1px auto 0}
-.cd.tdy.hc::after{background:var(--gl)}
-.cd.em{pointer-events:none;opacity:0}
-.hi{background:var(--s);border:1px solid var(--bd);border-left:3px solid var(--ac3);border-radius:var(--rs);padding:11px;margin-bottom:8px}
-.hi.ur{border-left-color:var(--red)}
-/* CLIENT */
-.av{width:42px;height:42px;border-radius:50%;background:var(--ac);color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:600;flex-shrink:0}
-.mr{display:flex;gap:8px;margin-top:10px}
-.mb2{flex:1;padding:9px;border-radius:8px;border:1px solid;font-size:13px;cursor:pointer;text-align:center;font-family:inherit;font-weight:500;text-decoration:none;display:block}
-.mb2.wa{background:#e7f9ee;color:#128c4e;border-color:#a8e0bc}
-.mb2.sm{background:#e8f0fb;color:#1a4a8c;border-color:#a8c0e8}
-/* FEE */
-.fb{background:var(--ac);border-radius:var(--r);padding:15px;margin-bottom:13px;color:#fff}
-.ft{font-size:28px;font-weight:700;font-family:'Noto Serif',serif;color:var(--gl)}
-.fgr{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:11px}
-.fm{background:rgba(255,255,255,.1);border-radius:8px;padding:10px}
-.fmv{font-size:17px;font-weight:600}.fml{font-size:11px;opacity:.6;margin-top:2px}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:400;display:none;align-items:flex-end}
+.modal-overlay.open{display:flex}
+.modal{background:var(--card);border-radius:20px 20px 0 0;width:100%;max-height:92vh;overflow-y:auto;padding:20px;padding-bottom:calc(20px + env(safe-area-inset-bottom,0))}
+.modal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.modal-header h3{font-size:18px;font-weight:700;color:var(--navy)}
+.modal-close{background:var(--card2);border:none;width:30px;height:30px;border-radius:50%;font-size:16px;cursor:pointer;color:var(--text2);display:flex;align-items:center;justify-content:center}
+.form-group{margin-bottom:13px}
+.form-group label{display:block;font-size:12px;font-weight:600;color:var(--text2);margin-bottom:5px}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:11px 13px;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-size:15px;font-family:inherit;color:var(--text);background:var(--card);outline:none}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--blue)}
+.form-group textarea{resize:vertical;min-height:80px;line-height:1.5}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.submit-btn{width:100%;padding:14px;border:none;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;background:var(--navy);color:#fff;margin-top:6px}
+.submit-btn:disabled{opacity:.5}
+
+/* DETAIL VIEW */
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.detail-cell{background:var(--card2);border-radius:var(--radius-sm);padding:11px}
+.detail-cell .dc-label{font-size:11px;color:var(--text3);font-weight:500;margin-bottom:3px}
+.detail-cell .dc-value{font-size:14px;font-weight:600;color:var(--text)}
+.detail-cell.highlight{background:var(--orangebg)}
+.detail-cell.highlight .dc-label{color:var(--orange)}
+.detail-cell.highlight .dc-value{color:var(--orange)}
+.section-title{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:10px;display:flex;align-items:center;justify-content:space-between}
+
+/* COMMENT CARD */
+.comment-card{background:var(--card2);border-radius:var(--radius-sm);padding:12px;margin-bottom:8px;border-left:3px solid var(--blue2)}
+.comment-date{font-size:11px;color:var(--text3);font-weight:500;margin-bottom:4px}
+.comment-text{font-size:14px;color:var(--text);line-height:1.5}
+.comment-next{font-size:12px;color:var(--orange);font-weight:600;margin-top:5px}
+.comment-by{font-size:11px;color:var(--blue);font-weight:600;margin-top:4px}
+
+/* MESSAGING */
+.msg-row{display:flex;gap:8px;margin-top:11px}
+.msg-btn{flex:1;padding:10px;border-radius:8px;border:1.5px solid;font-size:13px;font-weight:600;cursor:pointer;text-align:center;font-family:inherit;text-decoration:none;display:block}
+.msg-btn.whatsapp{background:#e8f9ee;color:#128c4e;border-color:#a0ddb8}
+.msg-btn.sms{background:#e8f0fc;color:#1a4aaa;border-color:#a8c0f0}
+
+/* CLIENT CARD */
+.client-avatar{width:44px;height:44px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;flex-shrink:0}
+
+/* FEE SUMMARY */
+.fee-banner{background:var(--navy);border-radius:var(--radius);padding:18px;margin-bottom:14px;color:#fff}
+.fee-total-label{font-size:12px;opacity:.55;margin-bottom:4px}
+.fee-total-amount{font-size:30px;font-weight:700;color:#f0d060}
+.fee-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.fee-cell{background:rgba(255,255,255,.1);border-radius:8px;padding:11px}
+.fee-cell-val{font-size:18px;font-weight:700}
+.fee-cell-label{font-size:11px;opacity:.55;margin-top:2px}
+
+/* FEE ITEM */
+.fee-item{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:13px;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between}
+.fee-amount.paid{color:var(--green);font-weight:700}
+.fee-amount.pending{color:var(--orange);font-weight:700}
+
 /* TEAM */
-.tc2{background:#fdf6e3;border:1px solid #e0c060;border-radius:var(--r);padding:13px;margin-bottom:12px}
-.cdc{font-size:30px;font-family:monospace;font-weight:700;color:var(--ac);letter-spacing:5px;margin:7px 0}
-.tw{position:relative;width:46px;height:26px;flex-shrink:0}
-.tw input{opacity:0;width:0;height:0;position:absolute}
-.tt{position:absolute;inset:0;background:#ccc;border-radius:26px;cursor:pointer;transition:.25s}
-.tt::before{content:'';position:absolute;width:20px;height:20px;left:3px;bottom:3px;background:#fff;border-radius:50%;transition:.25s}
-input:checked+.tt{background:var(--grn)}
-input:checked+.tt::before{transform:translateX(20px)}
-/* COMMENT */
-.cmi{background:var(--s2);border-radius:var(--rs);padding:10px 12px;margin-bottom:8px}
-.cmd{font-size:11px;color:var(--t3);margin-bottom:3px}
-.cmt{font-size:14px;line-height:1.5}
-.cmb{font-size:11px;color:var(--ac3);margin-top:4px;font-weight:500}
-/* IMPORT */
-.imp-btn{display:block;width:100%;padding:13px;background:var(--ac2);color:#fff;border:none;border-radius:10px;text-align:center;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit;margin-bottom:8px}
-/* EMPTY */
-.emp{text-align:center;padding:2.5rem 1rem;color:var(--t3)}
-.emp .ei{font-size:44px;margin-bottom:10px}.emp p{font-size:14px}
-/* TOAST */
-.toast{position:fixed;bottom:85px;left:50%;transform:translateX(-50%) translateY(8px);background:#1a1a1a;color:#fff;padding:10px 18px;border-radius:20px;font-size:13px;z-index:999;opacity:0;transition:all .25s;pointer-events:none;white-space:nowrap;max-width:90vw}
-.toast.sh{opacity:1;transform:translateX(-50%) translateY(0)}
+.join-code-box{background:var(--goldbg);border:1.5px solid #e8c840;border-radius:var(--radius);padding:16px;margin-bottom:14px}
+.join-code-label{font-size:12px;color:var(--gold);font-weight:600;margin-bottom:6px}
+.join-code{font-size:32px;font-family:monospace;font-weight:700;color:var(--navy);letter-spacing:6px;margin-bottom:8px}
+.join-code-hint{font-size:12px;color:var(--text2);margin-bottom:12px;line-height:1.4}
+.team-actions{display:flex;gap:8px}
+
+.member-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:13px;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between}
+.member-info{display:flex;align-items:center;gap:12px}
+.member-avatar{width:40px;height:40px;border-radius:50%;background:var(--card2);border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:var(--blue)}
+.member-name{font-weight:600;font-size:15px}
+.member-status{font-size:12px;margin-top:2px}
+.member-status.active{color:var(--green)}
+.member-status.inactive{color:var(--red)}
+
+/* TOGGLE */
+.toggle{position:relative;width:46px;height:26px;flex-shrink:0}
+.toggle input{opacity:0;width:0;height:0;position:absolute}
+.toggle-track{position:absolute;inset:0;background:#ccc;border-radius:26px;cursor:pointer;transition:.25s}
+.toggle-track::before{content:'';position:absolute;width:20px;height:20px;left:3px;bottom:3px;background:#fff;border-radius:50%;transition:.25s}
+input:checked+.toggle-track{background:var(--green)}
+input:checked+.toggle-track::before{transform:translateX(20px)}
+
+/* STATUS BADGE */
+.status-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:600}
+.status-badge.active{background:var(--greenbg);color:var(--green)}
+.status-badge.urgent{background:var(--redbg);color:var(--red)}
+.status-badge.closed{background:var(--card2);color:var(--text2)}
+
+/* CALENDAR */
+.cal-nav-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.cal-nav-btn{background:none;border:none;font-size:20px;color:var(--navy);cursor:pointer;padding:4px 12px}
+.cal-month-label{font-weight:700;font-size:16px;color:var(--navy)}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.cal-day-header{text-align:center;font-size:11px;color:var(--text3);font-weight:600;padding:4px 0}
+.cal-day{text-align:center;padding:8px 2px;border-radius:8px;font-size:13px;cursor:pointer;position:relative;transition:background .12s}
+.cal-day.today{background:var(--navy);color:#fff;font-weight:700}
+.cal-day.selected{background:var(--card2);border:1.5px solid var(--blue)}
+.cal-day.has-hearing::after{content:'';display:block;width:5px;height:5px;background:var(--orange);border-radius:50%;margin:1px auto 0}
+.cal-day.today.has-hearing::after{background:#f0d060}
+.cal-day.empty{pointer-events:none;opacity:0}
+.hearing-item{background:var(--card);border:1.5px solid var(--border);border-left:3.5px solid var(--blue2);border-radius:var(--radius-sm);padding:12px;margin-bottom:8px}
+.hearing-item.urgent{border-left-color:var(--red)}
+
+/* IMPORT/EXPORT */
+.import-label{display:block;width:100%;padding:13px;background:var(--navy);color:#fff;border-radius:10px;text-align:center;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;margin-bottom:8px}
+.export-btn{width:100%;padding:12px;margin-bottom:8px;background:var(--card);color:var(--navy);border:1.5px solid var(--border);border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;text-align:left;display:flex;align-items:center;gap:8px}
+.export-btn:active{background:var(--card2)}
+
 /* INFO BOX */
-.info-box{background:var(--orgb);border:1px solid #f0c080;border-radius:10px;padding:10px 12px;font-size:13px;color:var(--org);margin-bottom:12px}
-.info-box.blue{background:#e8f0fb;border-color:#a8c0e8;color:var(--ac2)}
-.info-box.green{background:var(--grnb);border-color:#a0d8b0;color:var(--grn)}
+.info-box{padding:10px 12px;border-radius:var(--radius-sm);font-size:13px;margin-bottom:10px;line-height:1.5}
+.info-box.blue{background:#e8f0fc;color:var(--blue);border:1px solid #b8d0f0}
+.info-box.green{background:var(--greenbg);color:var(--green);border:1px solid #a8dfc0}
+.info-box.orange{background:var(--orangebg);color:var(--orange);border:1px solid #f0c080}
+
+/* TOAST */
+.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%) translateY(6px);background:#1a1a1a;color:#fff;padding:11px 20px;border-radius:22px;font-size:13px;z-index:999;opacity:0;pointer-events:none;white-space:nowrap;max-width:90vw;transition:all .25s}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
 </head>
 <body>
-<div id="ls"><div style="font-size:54px">⚖️</div><div style="font-family:'Noto Serif',serif;color:var(--gl);font-size:25px;font-weight:700;margin-top:10px">Vakeel Saathi</div><div style="color:rgba(255,255,255,.4);font-size:13px;margin-top:4px">Advocate Case Manager</div><div class="sp"></div></div>
+
+<!-- LOADING -->
+<div id="loading">
+  <div class="logo">⚖️</div>
+  <h1>Vakeel Saathi</h1>
+  <p>Advocate Case Manager</p>
+  <div class="spin"></div>
+</div>
 <div class="toast" id="toast"></div>
 
-<!-- AUTH -->
-<div class="screen" id="as">
-  <div class="ac">
-    <div class="alogo"><div style="font-size:48px">⚖️</div><h1>Vakeel Saathi</h1><p>Advocate Case Manager</p></div>
-    <div class="atabs">
-      <button class="atab on" onclick="swTab('li')" id="tli">Login</button>
-      <button class="atab" onclick="swTab('rg')" id="trg">Register</button>
+<!-- ═══ AUTH SCREEN ═══ -->
+<div class="screen" id="auth-screen">
+  <div class="auth-box">
+    <div class="auth-logo">
+      <div class="icon">⚖️</div>
+      <h1>Vakeel Saathi</h1>
+      <p>Advocate Case Manager</p>
     </div>
-    <div id="liF">
-      <div class="fld"><label>Email</label><input type="email" id="lE" placeholder="aapka@email.com" autocomplete="email"/></div>
-      <div class="fld"><label>Password</label><input type="password" id="lP" placeholder="Password" autocomplete="current-password"/></div>
-      <button class="abtn gold" id="lBtn" onclick="doLogin()">🔐 Login</button>
-      <div class="divider"><span>ya</span></div>
-      <button class="abtn google" id="lgBtn" onclick="doGLogin()"><img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" width="20" alt="G"/> Google se Login</button>
+    <div class="auth-tabs">
+      <button class="auth-tab active" onclick="switchAuthTab('login')" id="tab-login">Login</button>
+      <button class="auth-tab" onclick="switchAuthTab('register')" id="tab-register">Register</button>
     </div>
-    <div id="rgF" style="display:none">
-      <div class="fld"><label>Poora Naam</label><input type="text" id="rN" placeholder="Advocate ka naam"/></div>
-      <div class="fld"><label>Email</label><input type="email" id="rE" placeholder="aapka@email.com" autocomplete="email"/></div>
-      <div class="fld"><label>Password (6+ characters)</label><input type="password" id="rP" placeholder="Password" autocomplete="new-password"/></div>
-      <button class="abtn gold" id="rBtn" onclick="doReg()">✅ Account Banayein</button>
-      <div class="divider"><span>ya</span></div>
-      <button class="abtn google" onclick="doGLogin()"><img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" width="20" alt="G"/> Google se Register</button>
+    <!-- LOGIN -->
+    <div class="auth-form active" id="form-login">
+      <div class="field"><label>Email Address</label><input type="email" id="login-email" placeholder="your@email.com" autocomplete="email"/></div>
+      <div class="field"><label>Password</label><input type="password" id="login-pass" placeholder="Your password" autocomplete="current-password"/></div>
+      <button class="auth-btn primary" id="login-btn" onclick="doLogin()">Login</button>
+      <div class="divider-line"><span>or</span></div>
+      <button class="auth-btn google" onclick="doGoogleLogin()">
+        <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" width="20" alt="G"> Continue with Google
+      </button>
     </div>
-    <div class="aerr" id="aErr"></div>
-    <div class="ahint">Pehli baar? Register tab se account banayein</div>
+    <!-- REGISTER -->
+    <div class="auth-form" id="form-register">
+      <div class="field"><label>Full Name</label><input type="text" id="reg-name" placeholder="Your full name"/></div>
+      <div class="field"><label>Email Address</label><input type="email" id="reg-email" placeholder="your@email.com" autocomplete="email"/></div>
+      <div class="field"><label>Password (min 6 characters)</label><input type="password" id="reg-pass" placeholder="Create password" autocomplete="new-password"/></div>
+      <button class="auth-btn primary" id="reg-btn" onclick="doRegister()">Create Account</button>
+      <div class="divider-line"><span>or</span></div>
+      <button class="auth-btn google" onclick="doGoogleLogin()">
+        <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" width="20" alt="G"> Continue with Google
+      </button>
+    </div>
+    <div class="auth-error" id="auth-error"></div>
   </div>
 </div>
 
-<!-- SETUP -->
-<div class="screen" id="ss">
-  <div class="sc2">
+<!-- ═══ SETUP SCREEN ═══ -->
+<div class="screen" id="setup-screen">
+  <div class="setup-box">
     <h2>⚖️ Profile Setup</h2>
-    <div class="sub">Ek baar setup — phir hamesha kaam aayega</div>
-    <div class="rgrid">
-      <div class="rc on" id="rcS" onclick="selRole('senior')"><div class="ri">👨‍⚖️</div><div class="rl">Senior</div><div class="rs2">Advocate / Partner</div></div>
-      <div class="rc" id="rcJ" onclick="selRole('junior')"><div class="ri">👤</div><div class="rl">Junior</div><div class="rs2">Assistant / Clerk</div></div>
+    <div class="sub">One-time setup — takes 30 seconds</div>
+    <div class="role-grid">
+      <div class="role-card selected" id="role-senior" onclick="selectRole('senior')">
+        <div class="r-icon">👨‍⚖️</div>
+        <div class="r-name">Senior</div>
+        <div class="r-sub">Advocate / Partner</div>
+      </div>
+      <div class="role-card" id="role-junior" onclick="selectRole('junior')">
+        <div class="r-icon">👤</div>
+        <div class="r-name">Junior</div>
+        <div class="r-sub">Assistant / Clerk</div>
+      </div>
     </div>
-    <div id="jcF" style="display:none">
-      <div class="info-box">Senior se 6-digit code maangein — usi se aap join kar payenge</div>
-      <div class="codebox"><label>Senior ka Firm Code</label><input type="text" id="jCode" maxlength="6" placeholder="_ _ _ _ _ _" inputmode="numeric"/></div>
+    <div class="code-field" id="code-field">
+      <label>Enter 6-digit code from Senior Advocate</label>
+      <input type="text" id="join-code" maxlength="6" placeholder="_ _ _ _ _ _" inputmode="numeric"/>
     </div>
-    <div class="fld"><label>Firm / Chamber Naam (optional)</label><input type="text" id="sFirm" placeholder="e.g. Sharma & Associates" style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.12);color:#fff"/></div>
-    <button class="abtn gold" id="sBtn" onclick="doSetup()">▶ App Shuru Karein</button>
-    <div class="aerr" id="sErr"></div>
+    <div class="field">
+      <label style="color:rgba(255,255,255,.45);font-size:12px;font-weight:500">Firm / Chamber Name (optional)</label>
+      <input type="text" id="firm-name" placeholder="e.g. Sharma & Associates" style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.12);color:#fff;width:100%;padding:12px 14px;border-radius:10px;font-size:15px;font-family:inherit;outline:none;border-width:1.5px"/>
+    </div>
+    <button class="auth-btn primary" id="setup-btn" onclick="doSetup()" style="margin-top:6px">Start Using App</button>
+    <div class="setup-error" id="setup-error"></div>
   </div>
 </div>
 
-<!-- MAIN APP -->
-<div class="screen" id="ma">
-  <div class="tb">
-    <div class="tb-l">
+<!-- ═══ MAIN APP ═══ -->
+<div class="screen" id="main-screen">
+  <div class="topbar">
+    <div class="topbar-left">
       <h1>⚖️ Vakeel Saathi</h1>
-      <p><span class="sd" id="sd"></span><span id="tsub">...</span></p>
+      <div class="tb-sub"><span class="sync-dot loading" id="sync-dot"></span><span id="top-name">Loading...</span></div>
     </div>
-    <div style="display:flex;align-items:center;gap:8px">
-      <span class="rbadge" id="rb"></span>
-      <button class="ib" onclick="doLogout()" title="Logout">🚪</button>
+    <div class="topbar-right">
+      <span class="role-pill" id="role-pill"></span>
+      <button class="icon-btn" onclick="doLogout()">🚪</button>
     </div>
   </div>
-  <div class="offb" id="ob">📡 Offline — data sync nahi ho raha</div>
+  <div class="offline-bar" id="offline-bar">No internet connection — changes may not sync</div>
 
-  <!-- CASES -->
-  <div class="pg active" id="pg-cases">
-    <div class="shd"><h2>📁 Cases</h2><button class="badd" id="abtn" onclick="openCaseM()">＋ Case</button></div>
-    <div class="sw"><input type="text" placeholder="Case ya client dhundhein..." oninput="renderCases(this.value)"/></div>
-    <div class="tabs">
-      <button class="tbtn on" onclick="setF('all',this)">Sab</button>
-      <button class="tbtn" onclick="setF('active',this)">Active</button>
-      <button class="tbtn" onclick="setF('today',this)">Aaj</button>
-      <button class="tbtn" onclick="setF('urgent',this)">Urgent</button>
-      <button class="tbtn" onclick="setF('closed',this)">Closed</button>
-    </div>
-    <div id="cList"></div>
-  </div>
-
-  <!-- CALENDAR -->
-  <div class="pg" id="pg-calendar">
-    <div class="shd"><h2>📅 Calendar</h2></div>
-    <div class="card">
-      <div class="chd">
-        <button class="cn" onclick="chMon(-1)">◀</button>
-        <span class="cm" id="cLbl"></span>
-        <button class="cn" onclick="chMon(1)">▶</button>
+  <div class="page-wrap">
+    <!-- CASES PAGE -->
+    <div class="page active" id="page-cases">
+      <div class="page-header">
+        <span class="page-title">Cases</span>
+        <button class="add-btn" id="btn-add-case" onclick="openModal('modal-case')">+ New Case</button>
       </div>
-      <div class="cg" id="cGrid"></div>
+      <div class="search-wrap"><input type="text" placeholder="Search cases or clients..." oninput="renderCases(this.value)"/></div>
+      <div class="filter-tabs">
+        <button class="filter-tab active" onclick="setCaseFilter('all',this)">All</button>
+        <button class="filter-tab" onclick="setCaseFilter('active',this)">Active</button>
+        <button class="filter-tab" onclick="setCaseFilter('today',this)">Today</button>
+        <button class="filter-tab" onclick="setCaseFilter('urgent',this)">Urgent</button>
+        <button class="filter-tab" onclick="setCaseFilter('closed',this)">Closed</button>
+      </div>
+      <div id="cases-list"></div>
     </div>
-    <div id="hList"><div class="emp"><div class="ei">📅</div><p>Date chunein hearings dekhne ke liye</p></div></div>
-  </div>
 
-  <!-- CLIENTS -->
-  <div class="pg" id="pg-clients">
-    <div class="shd"><h2>👥 Clients</h2><button class="badd" onclick="openCliM()">＋ Client</button></div>
-    <div class="sw"><input type="text" placeholder="Client dhundhein..." oninput="renderClients(this.value)"/></div>
-    <div id="clList"></div>
-  </div>
+    <!-- CALENDAR PAGE -->
+    <div class="page" id="page-calendar">
+      <div class="page-header"><span class="page-title">Hearing Calendar</span></div>
+      <div class="card">
+        <div class="cal-nav-row">
+          <button class="cal-nav-btn" onclick="changeMonth(-1)">&#9664;</button>
+          <span class="cal-month-label" id="cal-month"></span>
+          <button class="cal-nav-btn" onclick="changeMonth(1)">&#9654;</button>
+        </div>
+        <div class="cal-grid" id="cal-grid"></div>
+      </div>
+      <div id="hearing-list"><div class="empty-state"><div class="empty-icon">📅</div><p>Select a date to view hearings</p></div></div>
+    </div>
 
-  <!-- FEES -->
-  <div class="pg" id="pg-fees">
-    <div class="shd"><h2>💰 Fees</h2><button class="badd" onclick="openFeeM()">＋ Fee</button></div>
-    <div id="fSum"></div><div id="fList"></div>
-  </div>
+    <!-- CLIENTS PAGE -->
+    <div class="page" id="page-clients">
+      <div class="page-header">
+        <span class="page-title">Clients</span>
+        <button class="add-btn" onclick="openModal('modal-client')">+ Add Client</button>
+      </div>
+      <div class="search-wrap"><input type="text" placeholder="Search clients..." oninput="renderClients(this.value)"/></div>
+      <div id="clients-list"></div>
+    </div>
 
-  <!-- TEAM -->
-  <div class="pg" id="pg-team">
-    <div class="shd"><h2>👨‍💼 Team</h2></div>
-    <div class="tc2 card">
-      <div style="font-size:13px;color:var(--gold);font-weight:500;margin-bottom:4px">📋 Junior Join Code</div>
-      <div class="cdc" id="fcD">------</div>
-      <div style="font-size:12px;color:var(--t2);margin-bottom:10px">Yeh 6-digit code junior ko dein — isi se join honge</div>
-      <div style="display:flex;gap:8px">
-        <button class="bs go" onclick="cpCode()">📋 Copy</button>
-        <button class="bs go" onclick="rgCode()">🔄 Naya</button>
-        <button class="bs go" onclick="shrCode()">📤 Share</button>
+    <!-- FEES PAGE -->
+    <div class="page" id="page-fees">
+      <div class="page-header">
+        <span class="page-title">Fee Records</span>
+        <button class="add-btn" onclick="openModal('modal-fee')">+ Add Fee</button>
+      </div>
+      <div id="fee-summary"></div>
+      <div id="fee-list"></div>
+    </div>
+
+    <!-- TEAM PAGE -->
+    <div class="page" id="page-team">
+      <div class="page-header"><span class="page-title">Team</span></div>
+      <div class="join-code-box">
+        <div class="join-code-label">🔑 Junior Join Code</div>
+        <div class="join-code" id="join-code-display">------</div>
+        <div class="join-code-hint">Share this 6-digit code with juniors. They enter it during registration to join your firm.</div>
+        <div class="team-actions">
+          <button class="action-btn view" onclick="copyCode()" style="flex:1;padding:9px">📋 Copy</button>
+          <button class="action-btn edit" onclick="regenCode()" style="flex:1;padding:9px">🔄 New Code</button>
+          <button class="action-btn update" onclick="shareCode()" style="flex:1;padding:9px">📤 Share</button>
+        </div>
+      </div>
+      <div id="team-list"></div>
+    </div>
+
+    <!-- IMPORT/EXPORT PAGE -->
+    <div class="page" id="page-import">
+      <div class="page-header"><span class="page-title">Import & Export</span></div>
+      <div class="card">
+        <div style="font-size:15px;font-weight:700;color:var(--navy);margin-bottom:8px">📥 Import from Excel / CSV</div>
+        <div class="info-box blue">Download the template → fill your data → upload here</div>
+        <button class="import-label" onclick="downloadTemplate()" style="background:var(--blue)">📋 Download Import Template</button>
+        <label class="import-label">
+          📂 Choose File & Import
+          <input type="file" accept=".xlsx,.xls,.csv" style="display:none" onchange="importFile(this)"/>
+        </label>
+        <div id="import-progress" style="display:none" class="info-box green"></div>
+        <div id="import-error" style="display:none" class="info-box orange"></div>
+      </div>
+      <div class="card">
+        <div style="font-size:15px;font-weight:700;color:var(--navy);margin-bottom:12px">📤 Export Data</div>
+        <button class="export-btn" onclick="doExport('cases')">📁 Export All Cases (.csv)</button>
+        <button class="export-btn" onclick="doExport('hearings')">📅 Export Hearing Schedule (.csv)</button>
+        <button class="export-btn" onclick="doExport('clients')">👥 Export Clients (.csv)</button>
+      </div>
+      <div class="card" id="fee-export-card" style="display:none">
+        <div style="font-size:15px;font-weight:700;color:var(--navy);margin-bottom:12px">💰 Fee Export (Senior Only)</div>
+        <button class="export-btn" onclick="doExport('fees')">💰 Export Fee Records (.csv)</button>
       </div>
     </div>
-    <div id="jList"></div>
   </div>
 
-  <!-- EXPORT/IMPORT -->
-  <div class="pg" id="pg-export">
-    <div class="shd"><h2>📥 Import / 📤 Export</h2></div>
-    <!-- IMPORT -->
-    <div class="card" style="border:1.5px solid #a8c8e8">
-      <div style="font-weight:600;font-size:15px;color:var(--ac);margin-bottom:8px">📥 Excel se Import</div>
-      <div class="info-box blue" style="margin-bottom:10px">Template download karein → data bharein → yahan upload karein</div>
-      <button class="imp-btn" onclick="dlTemplate()">📋 Template Download (CSV)</button>
-      <label class="imp-btn" style="background:var(--ac)">
-        📂 File Choose Karein & Import
-        <input type="file" accept=".xlsx,.xls,.csv" style="display:none" onchange="importFile(this)"/>
-      </label>
-      <div id="impProg" style="display:none;margin-top:8px" class="info-box green"></div>
-      <div id="impErr" style="display:none;margin-top:8px" class="info-box"></div>
-    </div>
-    <!-- EXPORT -->
-    <div class="card">
-      <div style="font-weight:600;font-size:15px;color:var(--ac);margin-bottom:10px">📤 Data Export</div>
-      <button class="bs pr" style="width:100%;margin-bottom:8px;padding:10px" onclick="doExp('cases')">📁 Cases Export (CSV)</button>
-      <button class="bs pr" style="width:100%;margin-bottom:8px;padding:10px" onclick="doExp('hearings')">📅 Hearings Export (CSV)</button>
-      <button class="bs pr" style="width:100%;padding:10px" onclick="doExp('clients')">👥 Clients Export (CSV)</button>
-    </div>
-    <div class="card" id="fExpC" style="display:none">
-      <div style="font-weight:600;font-size:15px;color:var(--ac);margin-bottom:10px">💰 Fee Export (Senior only)</div>
-      <button class="bs go" style="width:100%;padding:10px" onclick="doExp('fees')">💰 Fee Records Export (CSV)</button>
-    </div>
-  </div>
-
-  <nav class="bn">
-    <button class="nb on" onclick="showPg('cases',this)"><span class="ni">📁</span><span>Cases</span></button>
-    <button class="nb" onclick="showPg('calendar',this)"><span class="ni">📅</span><span>Calendar</span></button>
-    <button class="nb" onclick="showPg('clients',this)"><span class="ni">👥</span><span>Clients</span></button>
-    <button class="nb" onclick="showPg('fees',this)" id="nFees" style="display:none"><span class="ni">💰</span><span>Fees</span></button>
-    <button class="nb" onclick="showPg('team',this)" id="nTeam" style="display:none"><span class="ni">👨‍💼</span><span>Team</span></button>
-    <button class="nb" onclick="showPg('export',this)"><span class="ni">📥📤</span><span>Import</span></button>
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" onclick="switchPage('cases',this)" id="nav-cases">
+      <span class="nav-icon">📁</span><span>Cases</span>
+    </button>
+    <button class="nav-item" onclick="switchPage('calendar',this)" id="nav-calendar">
+      <span class="nav-icon">📅</span><span>Calendar</span>
+    </button>
+    <button class="nav-item" onclick="switchPage('clients',this)" id="nav-clients">
+      <span class="nav-icon">👥</span><span>Clients</span>
+    </button>
+    <button class="nav-item" onclick="switchPage('fees',this)" id="nav-fees" style="display:none">
+      <span class="nav-icon">💰</span><span>Fees</span>
+    </button>
+    <button class="nav-item" onclick="switchPage('team',this)" id="nav-team" style="display:none">
+      <span class="nav-icon">👨‍💼</span><span>Team</span>
+    </button>
+    <button class="nav-item" onclick="switchPage('import',this)" id="nav-import">
+      <span class="nav-icon">📥</span><span>Import</span>
+    </button>
   </nav>
 </div>
 
+<!-- ═══ MODALS ═══ -->
+
 <!-- CASE MODAL -->
-<div class="ov" id="cmOv">
-  <div class="mo">
-    <div class="mhd"><h3 id="cmT">New Case</h3><button class="xb" onclick="closeOv('cmOv')">✕</button></div>
-    <div class="fr">
-      <div class="fg"><label>Case Number</label><input type="text" id="fCno" placeholder="CIV/2024/001"/></div>
-      <div class="fg"><label>Year</label><input type="text" id="fYr" placeholder="2025" inputmode="numeric"/></div>
+<div class="modal-overlay" id="modal-case">
+  <div class="modal">
+    <div class="modal-header"><h3 id="case-modal-title">New Case</h3><button class="modal-close" onclick="closeModal('modal-case')">✕</button></div>
+    <div class="form-row">
+      <div class="form-group"><label>Case Number</label><input type="text" id="f-case-no" placeholder="CIV/2024/001"/></div>
+      <div class="form-group"><label>Year</label><input type="text" id="f-year" placeholder="2025" inputmode="numeric"/></div>
     </div>
-    <div class="fg"><label>Case Title ★</label><input type="text" id="fTit" placeholder="Ram vs State of UK"/></div>
-    <div class="fg"><label>Court / Tribunal</label><input type="text" id="fCrt" placeholder="District Court, Rishikesh"/></div>
-    <div class="fg"><label>Case Type</label>
-      <select id="fTyp"><option>Civil</option><option>Criminal</option><option>Family</option><option>Property</option><option>Service Matter</option><option>Consumer</option><option>Revenue</option><option>Other</option></select>
+    <div class="form-group"><label>Case Title *</label><input type="text" id="f-title" placeholder="Ram Prasad vs State of UK"/></div>
+    <div class="form-group"><label>Court / Tribunal</label><input type="text" id="f-court" placeholder="District Court, Rishikesh"/></div>
+    <div class="form-group"><label>Case Type</label>
+      <select id="f-type"><option>Civil</option><option>Criminal</option><option>Family</option><option>Property</option><option>Service Matter</option><option>Consumer</option><option>Revenue</option><option>Other</option></select>
     </div>
-    <div class="fg"><label>Client</label><select id="fCli"><option value="">-- Client chunein --</option></select></div>
-    <div class="fr">
-      <div class="fg"><label>Pichhli Tarikh</label><input type="date" id="fPrev"/></div>
-      <div class="fg"><label>Agli Tarikh ★</label><input type="date" id="fNext"/></div>
+    <div class="form-group"><label>Client</label><select id="f-client"><option value="">— Select Client —</option></select></div>
+    <div class="form-row">
+      <div class="form-group"><label>Previous Date</label><input type="date" id="f-prev-date"/></div>
+      <div class="form-group"><label>Next Hearing Date *</label><input type="date" id="f-next-date"/></div>
     </div>
-    <div class="fg"><label>Status</label>
-      <select id="fStat"><option value="active">Active 🟢</option><option value="urgent">Urgent 🔴</option><option value="closed">Closed ⚫</option></select>
+    <div class="form-group"><label>Status</label>
+      <select id="f-status"><option value="active">Active</option><option value="urgent">Urgent</option><option value="closed">Closed</option></select>
     </div>
-    <div class="fg"><label>Notes / Remarks</label><textarea id="fNotes" placeholder="Case ke baare mein zaruri notes..."></textarea></div>
-    <input type="hidden" id="fCid"/>
-    <button class="bf" onclick="saveCase()">💾 Save Case</button>
+    <div class="form-group"><label>Notes / Remarks</label><textarea id="f-notes" placeholder="Important case details, instructions..."></textarea></div>
+    <input type="hidden" id="f-case-id"/>
+    <button class="submit-btn" onclick="saveCase()">Save Case</button>
   </div>
 </div>
 
-<!-- DETAIL MODAL -->
-<div class="ov" id="dtOv"><div class="mo" id="dtC"></div></div>
+<!-- CASE DETAIL MODAL -->
+<div class="modal-overlay" id="modal-detail">
+  <div class="modal" id="detail-content"></div>
+</div>
 
-<!-- COMMENT MODAL -->
-<div class="ov" id="coOv">
-  <div class="mo">
-    <div class="mhd"><h3>✏️ Hearing Update</h3><button class="xb" onclick="closeOv('coOv')">✕</button></div>
-    <div class="info-box blue" style="font-size:12px">Junior ya Senior — dono update kar sakte hain. Senior ko turant dikhe ga.</div>
-    <div class="fg"><label>Tarikh</label><input type="date" id="coD"/></div>
-    <div class="fg"><label>Aaj ki hearing ka update ★</label><textarea id="coT" placeholder="Kya hua hearing mein, kya arguments hue, judge ne kya kaha..." style="min-height:100px"></textarea></div>
-    <div class="fg"><label>Nayi Agli Tarikh (agar court ne di ho)</label><input type="date" id="coN"/></div>
-    <input type="hidden" id="coCid"/>
-    <button class="bf" onclick="saveCmt()">💾 Update Save Karein</button>
+<!-- UPDATE/COMMENT MODAL -->
+<div class="modal-overlay" id="modal-comment">
+  <div class="modal">
+    <div class="modal-header"><h3>Add Hearing Update</h3><button class="modal-close" onclick="closeModal('modal-comment')">✕</button></div>
+    <div class="info-box blue">Junior & Senior both can add updates. Senior sees all updates in real-time.</div>
+    <div class="form-group"><label>Date</label><input type="date" id="cmt-date"/></div>
+    <div class="form-group"><label>Hearing Update *</label><textarea id="cmt-text" placeholder="What happened in today's hearing? Arguments, judge's observations, next steps..." style="min-height:100px"></textarea></div>
+    <div class="form-group"><label>Next Hearing Date (if given by court)</label><input type="date" id="cmt-next"/></div>
+    <input type="hidden" id="cmt-case-id"/>
+    <button class="submit-btn" onclick="saveComment()">Save Update</button>
   </div>
 </div>
 
 <!-- CLIENT MODAL -->
-<div class="ov" id="clOv">
-  <div class="mo">
-    <div class="mhd"><h3 id="clT">New Client</h3><button class="xb" onclick="closeOv('clOv')">✕</button></div>
-    <div class="fg"><label>Naam ★</label><input type="text" id="clNm" placeholder="Client ka poora naam"/></div>
-    <div class="fg"><label>Phone Number</label><input type="tel" id="clPh" placeholder="9876543210" inputmode="tel"/></div>
-    <div class="fg"><label>Address</label><input type="text" id="clAd" placeholder="Shehar, Tehsil, Zila"/></div>
-    <div class="fg"><label>Notes</label><textarea id="clNo" placeholder="Zaruri jaankari..." style="min-height:60px"></textarea></div>
-    <input type="hidden" id="clId"/>
-    <button class="bf" onclick="saveCli()">💾 Save Client</button>
+<div class="modal-overlay" id="modal-client">
+  <div class="modal">
+    <div class="modal-header"><h3 id="client-modal-title">Add Client</h3><button class="modal-close" onclick="closeModal('modal-client')">✕</button></div>
+    <div class="form-group"><label>Full Name *</label><input type="text" id="f-cl-name" placeholder="Client's full name"/></div>
+    <div class="form-group"><label>Phone Number</label><input type="tel" id="f-cl-phone" placeholder="9876543210" inputmode="tel"/></div>
+    <div class="form-group"><label>Address</label><input type="text" id="f-cl-addr" placeholder="City, District"/></div>
+    <div class="form-group"><label>Notes</label><textarea id="f-cl-notes" placeholder="Important details..." style="min-height:70px"></textarea></div>
+    <input type="hidden" id="f-cl-id"/>
+    <button class="submit-btn" onclick="saveClient()">Save Client</button>
   </div>
 </div>
 
 <!-- FEE MODAL -->
-<div class="ov" id="feOv">
-  <div class="mo">
-    <div class="mhd"><h3>💰 Fee Record</h3><button class="xb" onclick="closeOv('feOv')">✕</button></div>
-    <div class="fg"><label>Case</label><select id="feCs"><option value="">-- Case chunein --</option></select></div>
-    <div class="fr">
-      <div class="fg"><label>Amount (₹)</label><input type="number" id="feAm" placeholder="5000" inputmode="numeric"/></div>
-      <div class="fg"><label>Status</label><select id="feSt"><option value="paid">Paid ✅</option><option value="pending">Pending ⏳</option></select></div>
+<div class="modal-overlay" id="modal-fee">
+  <div class="modal">
+    <div class="modal-header"><h3>Add Fee Record</h3><button class="modal-close" onclick="closeModal('modal-fee')">✕</button></div>
+    <div class="form-group"><label>Case</label><select id="f-fee-case"><option value="">— Select Case —</option></select></div>
+    <div class="form-row">
+      <div class="form-group"><label>Amount (₹)</label><input type="number" id="f-fee-amt" placeholder="5000" inputmode="numeric"/></div>
+      <div class="form-group"><label>Status</label><select id="f-fee-status"><option value="paid">Paid ✅</option><option value="pending">Pending ⏳</option></select></div>
     </div>
-    <div class="fg"><label>Tarikh</label><input type="date" id="feDt"/></div>
-    <div class="fg"><label>Note</label><input type="text" id="feNo" placeholder="Appearance / Consultation / Advance"/></div>
-    <button class="bf" onclick="saveFee()">💾 Save Fee</button>
+    <div class="form-group"><label>Date</label><input type="date" id="f-fee-date"/></div>
+    <div class="form-group"><label>Description</label><input type="text" id="f-fee-note" placeholder="Appearance / Consultation / Advance"/></div>
+    <button class="submit-btn" onclick="saveFee()">Save Fee Record</button>
   </div>
 </div>
 
+<!-- ═══ FIREBASE + APP LOGIC ═══ -->
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import{getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged,updateProfile,GoogleAuthProvider,signInWithPopup}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import{getFirestore,doc,setDoc,getDoc,getDocs,collection,query,where,onSnapshot,addDoc,updateDoc,deleteDoc,serverTimestamp,orderBy}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-const FC={
-  apiKey:"AIzaSyA1C-mz5T6L6NMQkebSSecmsVq_1727yAw",
-  authDomain:"vakeel-saathi.firebaseapp.com",
-  projectId:"vakeel-saathi",
-  storageBucket:"vakeel-saathi.firebasestorage.app",
-  messagingSenderId:"625031618338",
-  appId:"1:625031618338:web:3f99e430e1f205296e4f7b"
-};
+const FB={apiKey:"AIzaSyA1C-mz5T6L6NMQkebSSecmsVq_1727yAw",authDomain:"vakeel-saathi.firebaseapp.com",projectId:"vakeel-saathi",storageBucket:"vakeel-saathi.firebasestorage.app",messagingSenderId:"625031618338",appId:"1:625031618338:web:3f99e430e1f205296e4f7b"};
+const app=initializeApp(FB),auth=getAuth(app),db=getFirestore(app),gp=new GoogleAuthProvider();
+let CU=null,UP=null,FID=null,cases=[],clients=[],fees=[],members=[],calDate=new Date(),cFilter='all',cSearch='',unsubs=[];
 
-const app=initializeApp(FC);
-const auth=getAuth(app);
-const db=getFirestore(app);
-const gp=new GoogleAuthProvider();
+window.addEventListener('offline',()=>document.getElementById('offline-bar').classList.add('show'));
+window.addEventListener('online',()=>document.getElementById('offline-bar').classList.remove('show'));
 
-let CU=null,UP=null,FID=null;
-let CC=[],CLC=[],FC2=[],JC=[];
-let calDt=new Date(),cFil='all',cSrch='',unsubs=[];
-
-window.addEventListener('offline',()=>document.getElementById('ob').classList.add('sh'));
-window.addEventListener('online',()=>document.getElementById('ob').classList.remove('sh'));
-
-// ── AUTH STATE ──
+// AUTH STATE
 onAuthStateChanged(auth,async u=>{
-  hideLoad();
-  if(!u){showScr('as');return;}
+  hideLoading();
+  if(!u){showScreen('auth-screen');return;}
   CU=u;
   try{
-    const snap=await getDoc(doc(db,'users',u.uid));
-    if(!snap.exists()||!snap.data().role){showScr('ss');return;}
-    UP=snap.data();FID=UP.firmId;
-    await startApp();
-  }catch(e){showScr('as');setAE('Connection error — internet check karein');}
+    const s=await getDoc(doc(db,'users',u.uid));
+    if(!s.exists()||!s.data().role){showScreen('setup-screen');return;}
+    UP=s.data();FID=UP.firmId;startApp();
+  }catch(e){showScreen('auth-screen');setErr('auth-error','Connection error. Check internet.');}
 });
+function hideLoading(){const l=document.getElementById('loading');l.classList.add('out');setTimeout(()=>l.style.display='none',400);}
 
-function hideLoad(){const l=document.getElementById('ls');l.classList.add('hide');setTimeout(()=>l.style.display='none',500);}
-
-// ── AUTH ──
-window.swTab=t=>{
-  document.getElementById('liF').style.display=t==='li'?'block':'none';
-  document.getElementById('rgF').style.display=t==='rg'?'block':'none';
-  document.getElementById('tli').classList.toggle('on',t==='li');
-  document.getElementById('trg').classList.toggle('on',t==='rg');
-  setAE('');
+// AUTH ACTIONS
+window.switchAuthTab=t=>{
+  document.querySelectorAll('.auth-tab').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.auth-form').forEach(f=>f.classList.remove('active'));
+  document.getElementById('tab-'+t).classList.add('active');
+  document.getElementById('form-'+t).classList.add('active');
+  setErr('auth-error','');
 };
-
 window.doLogin=async()=>{
-  const e=document.getElementById('lE').value.trim(),p=document.getElementById('lP').value;
-  if(!e||!p){setAE('Email aur password likhein');return;}
-  setLD('lBtn',true,'🔐 Login');
+  const e=v('login-email'),p=v('login-pass');
+  if(!e||!p){setErr('auth-error','Email and password required');return;}
+  setBtnLoading('login-btn',true);
   try{await signInWithEmailAndPassword(auth,e,p);}
-  catch(er){setAE(fErr(er.code));setLD('lBtn',false,'🔐 Login');}
+  catch(er){setErr('auth-error',fbErr(er.code));setBtnLoading('login-btn',false);}
 };
-
-window.doReg=async()=>{
-  const n=document.getElementById('rN').value.trim(),e=document.getElementById('rE').value.trim(),p=document.getElementById('rP').value;
-  if(!n){setAE('Naam zaruri hai');return;}
-  if(!e){setAE('Email zaruri hai');return;}
-  if(p.length<6){setAE('Password 6+ characters ka ho');return;}
-  setLD('rBtn',true,'✅ Account Banayein');
-  try{const c=await createUserWithEmailAndPassword(auth,e,p);await updateProfile(c.user,{displayName:n});showScr('ss');}
-  catch(er){setAE(fErr(er.code));setLD('rBtn',false,'✅ Account Banayein');}
+window.doRegister=async()=>{
+  const n=v('reg-name'),e=v('reg-email'),p=v('reg-pass');
+  if(!n){setErr('auth-error','Full name required');return;}
+  if(!e){setErr('auth-error','Email required');return;}
+  if(p.length<6){setErr('auth-error','Password must be at least 6 characters');return;}
+  setBtnLoading('reg-btn',true);
+  try{const c=await createUserWithEmailAndPassword(auth,e,p);await updateProfile(c.user,{displayName:n});showScreen('setup-screen');}
+  catch(er){setErr('auth-error',fbErr(er.code));setBtnLoading('reg-btn',false);}
 };
-
-window.doGLogin=async()=>{
+window.doGoogleLogin=async()=>{
   try{
     const r=await signInWithPopup(auth,gp);CU=r.user;
-    const snap=await getDoc(doc(db,'users',CU.uid));
-    if(!snap.exists()||!snap.data().role){showScr('ss');return;}
-    UP=snap.data();FID=UP.firmId;await startApp();
-  }catch(er){if(er.code!=='auth/popup-closed-by-user')setAE(fErr(er.code));}
+    const s=await getDoc(doc(db,'users',CU.uid));
+    if(!s.exists()||!s.data().role){showScreen('setup-screen');return;}
+    UP=s.data();FID=UP.firmId;startApp();
+  }catch(er){if(er.code!=='auth/popup-closed-by-user')setErr('auth-error',fbErr(er.code));}
 };
-
 window.doLogout=async()=>{
-  if(!confirm('Logout karein?'))return;
-  unsubs.forEach(u=>u());unsubs=[];CC=[];CLC=[];FC2=[];JC=[];
+  if(!confirm('Logout?'))return;
+  unsubs.forEach(u=>u());unsubs=[];cases=[];clients=[];fees=[];members=[];
   await signOut(auth);
 };
 
-function setAE(m){document.getElementById('aErr').textContent=m;}
-function setLD(id,v,txt){const b=document.getElementById(id);b.disabled=v;b.textContent=v?'⏳ Wait...':txt;}
-
-// ── SETUP ──
-let sRole='senior';
-window.selRole=r=>{
-  sRole=r;
-  document.getElementById('rcS').classList.toggle('on',r==='senior');
-  document.getElementById('rcJ').classList.toggle('on',r==='junior');
-  document.getElementById('jcF').style.display=r==='junior'?'block':'none';
+// SETUP
+let selRole='senior';
+window.selectRole=r=>{
+  selRole=r;
+  document.getElementById('role-senior').classList.toggle('selected',r==='senior');
+  document.getElementById('role-junior').classList.toggle('selected',r==='junior');
+  document.getElementById('code-field').style.display=r==='junior'?'block':'none';
 };
-
 window.doSetup=async()=>{
-  const firm=document.getElementById('sFirm').value.trim();
-  const code=document.getElementById('jCode').value.trim();
-  document.getElementById('sErr').textContent='';
-  const btn=document.getElementById('sBtn');btn.disabled=true;btn.textContent='⏳ Setting up...';
+  const firm=v('firm-name'),code=v('join-code');
+  setErr('setup-error','');setBtnLoading('setup-btn',true);
   try{
     let fid;
-    if(sRole==='senior'){
+    if(selRole==='senior'){
       fid='firm_'+CU.uid;
-      const jc=Math.floor(100000+Math.random()*900000).toString();
-      await setDoc(doc(db,'firms',fid),{name:firm||(CU.displayName+"'s Chamber"),ownerId:CU.uid,joinCode:jc,createdAt:serverTimestamp()});
+      await setDoc(doc(db,'firms',fid),{name:firm||(CU.displayName+"'s Chamber"),ownerId:CU.uid,joinCode:Math.floor(100000+Math.random()*900000).toString(),createdAt:serverTimestamp()});
     }else{
-      if(!code||code.length!==6){document.getElementById('sErr').textContent='6 digit code likhein';btn.disabled=false;btn.textContent='▶ App Shuru Karein';return;}
+      if(!code||code.length!==6){setErr('setup-error','Enter the 6-digit code from your Senior Advocate');setBtnLoading('setup-btn',false);return;}
       const q2=query(collection(db,'firms'),where('joinCode','==',code));
       const s2=await getDocs(q2);
-      if(s2.empty){document.getElementById('sErr').textContent='❌ Code galat hai — Senior se check karein';btn.disabled=false;btn.textContent='▶ App Shuru Karein';return;}
+      if(s2.empty){setErr('setup-error','Invalid code. Please check with your Senior Advocate.');setBtnLoading('setup-btn',false);return;}
       fid=s2.docs[0].id;
       await setDoc(doc(db,'firms',fid,'members',CU.uid),{name:CU.displayName,email:CU.email,role:'junior',active:true,joinedAt:serverTimestamp()});
     }
-    await setDoc(doc(db,'users',CU.uid),{name:CU.displayName,email:CU.email,role:sRole,firmId:fid,active:true,createdAt:serverTimestamp()});
-    UP={name:CU.displayName,role:sRole,firmId:fid};FID=fid;
-    await startApp();
-  }catch(er){document.getElementById('sErr').textContent='❌ '+er.message;btn.disabled=false;btn.textContent='▶ App Shuru Karein';}
+    await setDoc(doc(db,'users',CU.uid),{name:CU.displayName,email:CU.email,role:selRole,firmId:fid,active:true,createdAt:serverTimestamp()});
+    UP={name:CU.displayName,role:selRole,firmId:fid};FID=fid;startApp();
+  }catch(er){setErr('setup-error','Error: '+er.message);setBtnLoading('setup-btn',false);}
 };
 
-// ── START APP ──
+// START APP
 async function startApp(){
-  // junior access check
   if(UP.role==='junior'){
-    try{
-      const ms=await getDoc(doc(db,'firms',FID,'members',CU.uid));
-      if(ms.exists()&&ms.data().active===false){
-        await signOut(auth);showScr('as');setAE('❌ Aapka access band kar diya gaya hai. Senior se sampark karein.');return;
-      }
-    }catch(e){}
+    try{const m=await getDoc(doc(db,'firms',FID,'members',CU.uid));if(m.exists()&&m.data().active===false){await signOut(auth);showScreen('auth-screen');setErr('auth-error','Your access has been revoked. Contact your Senior Advocate.');return;}}catch(e){}
   }
-  showScr('ma');
-  const isSr=UP.role==='senior';
-  document.getElementById('tsub').textContent=UP.name;
-  document.getElementById('rb').textContent=isSr?'⭐ Senior':'👤 Junior';
-  document.getElementById('rb').className='rbadge '+(isSr?'sr':'jr');
-  ['nFees','nTeam'].forEach(id=>{
-    const el=document.getElementById(id);
-    if(el)el.style.display=isSr?'flex':'none';
-  });
-  document.getElementById('abtn').style.display=isSr?'flex':'none';
-  if(isSr){
-    document.getElementById('fExpC').style.display='block';
-    try{
-      const fs=await getDoc(doc(db,'firms',FID));
-      if(fs.exists())document.getElementById('fcD').textContent=fs.data().joinCode||'------';
-    }catch(e){}
-  }
-  listenAll(isSr);
-  setSd('ok');
-  showPg('cases',document.querySelector('.nb'));
+  showScreen('main-screen');
+  const sr=UP.role==='senior';
+  document.getElementById('top-name').textContent=UP.name;
+  const rp=document.getElementById('role-pill');rp.textContent=sr?'⭐ Senior':'👤 Junior';rp.className='role-pill '+(sr?'senior':'junior');
+  document.getElementById('btn-add-case').style.display=sr?'flex':'none';
+  ['nav-fees','nav-team'].forEach(id=>document.getElementById(id).style.display=sr?'flex':'none');
+  if(sr){document.getElementById('fee-export-card').style.display='block';loadFirmCode();}
+  listenData(sr);setSyncDot('ok');
+  switchPage('cases',document.getElementById('nav-cases'));
 }
 
-function listenAll(isSr){
-  try{
-    const q1=query(collection(db,'firms',FID,'cases'),orderBy('nextDate','asc'));
-    unsubs.push(onSnapshot(q1,s=>{CC=s.docs.map(d=>({id:d.id,...d.data()}));renderCases();setSd('ok');},()=>setSd('err')));
-    unsubs.push(onSnapshot(collection(db,'firms',FID,'clients'),s=>{CLC=s.docs.map(d=>({id:d.id,...d.data()}));renderClients();}));
-    if(isSr){
-      unsubs.push(onSnapshot(collection(db,'firms',FID,'fees'),s=>{FC2=s.docs.map(d=>({id:d.id,...d.data()}));}));
-      unsubs.push(onSnapshot(collection(db,'firms',FID,'members'),s=>{JC=s.docs.map(d=>({id:d.id,...d.data()}));renderTeam();}));
-    }
-  }catch(e){setSd('err');}
+async function loadFirmCode(){
+  try{const s=await getDoc(doc(db,'firms',FID));if(s.exists())document.getElementById('join-code-display').textContent=s.data().joinCode||'------';}catch(e){}
 }
 
-function setSd(s){const d=document.getElementById('sd');if(d)d.className='sd '+s;}
+function listenData(sr){
+  const q=query(collection(db,'firms',FID,'cases'),orderBy('nextDate','asc'));
+  unsubs.push(onSnapshot(q,s=>{cases=s.docs.map(d=>({id:d.id,...d.data()}));renderCases();setSyncDot('ok');},e=>setSyncDot('err')));
+  unsubs.push(onSnapshot(collection(db,'firms',FID,'clients'),s=>{clients=s.docs.map(d=>({id:d.id,...d.data()}));renderClients();}));
+  if(sr){
+    unsubs.push(onSnapshot(collection(db,'firms',FID,'fees'),s=>{fees=s.docs.map(d=>({id:d.id,...d.data()}));renderFees();}));
+    unsubs.push(onSnapshot(collection(db,'firms',FID,'members'),s=>{members=s.docs.map(d=>({id:d.id,...d.data()}));renderTeam();}));
+  }
+}
+function setSyncDot(s){const d=document.getElementById('sync-dot');if(d)d.className='sync-dot '+s;}
 
-// ── NAVIGATION ──
-window.showPg=(pg,btn)=>{
-  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('active'));
-  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));
-  const p=document.getElementById('pg-'+pg);
-  if(p){p.style.display='block';p.classList.add('active');}
-  if(btn)btn.classList.add('on');
-  if(pg==='calendar')renderCal();
-  if(pg==='fees')renderFees();
+// NAVIGATION — ONE PAGE AT A TIME
+window.switchPage=(pg,btn)=>{
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(b=>b.classList.remove('active'));
+  const p=document.getElementById('page-'+pg);
+  if(p){p.classList.add('active');}
+  if(btn)btn.classList.add('active');
+  if(pg==='calendar')renderCalendar();
+  if(pg==='fees'&&UP?.role==='senior')renderFees();
   if(pg==='team')renderTeam();
 };
 
-// ── CASES ──
-window.setF=(f,btn)=>{cFil=f;document.querySelectorAll('.tbtn').forEach(b=>b.classList.remove('on'));if(btn)btn.classList.add('on');renderCases();};
-window.renderCases=(s)=>{if(s!==undefined)cSrch=s;_rC();};
-
-function _rC(){
-  const td=tStr();
-  let list=[...CC];
-  if(cSrch){const q=cSrch.toLowerCase();list=list.filter(c=>(c.title||'').toLowerCase().includes(q)||(c.caseNo||'').toLowerCase().includes(q)||(c.clientName||'').toLowerCase().includes(q));}
-  if(cFil==='active')list=list.filter(c=>c.status==='active');
-  if(cFil==='urgent')list=list.filter(c=>c.status==='urgent');
-  if(cFil==='closed')list=list.filter(c=>c.status==='closed');
-  if(cFil==='today')list=list.filter(c=>c.nextDate===td);
-  const el=document.getElementById('cList');
-  if(!list.length){el.innerHTML='<div class="emp"><div class="ei">📂</div><p>Koi case nahi mila</p></div>';return;}
-  const isSr=UP?.role==='senior';
+// CASES
+window.setCaseFilter=(f,btn)=>{cFilter=f;document.querySelectorAll('.filter-tab').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');renderCases();};
+window.renderCases=(s)=>{if(s!==undefined)cSearch=s;drawCases();};
+function drawCases(){
+  const today=todayStr();
+  let list=[...cases];
+  if(cSearch){const q=cSearch.toLowerCase();list=list.filter(c=>(c.title||'').toLowerCase().includes(q)||(c.caseNo||'').toLowerCase().includes(q)||(c.clientName||'').toLowerCase().includes(q));}
+  if(cFilter==='active')list=list.filter(c=>c.status==='active');
+  if(cFilter==='urgent')list=list.filter(c=>c.status==='urgent');
+  if(cFilter==='closed')list=list.filter(c=>c.status==='closed');
+  if(cFilter==='today')list=list.filter(c=>c.nextDate===today);
+  const el=document.getElementById('cases-list');
+  if(!list.length){el.innerHTML='<div class="empty-state"><div class="empty-icon">📂</div><p>No cases found</p></div>';return;}
+  const sr=UP?.role==='senior';
   el.innerHTML=list.map(c=>{
-    const isT=c.nextDate===td;
-    const isPast=c.nextDate&&c.nextDate<td&&c.status!=='closed';
-    return`<div class="cc ${c.status||'active'}">
-      <div style="display:flex;align-items:flex-start;justify-content:space-between">
-        <div style="flex:1">
-          <div class="cno">${c.caseNo||''}${c.court?' · '+c.court:''}</div>
-          <div class="ctit">${c.title}</div>
-          <div class="csub">${c.caseType||'Civil'}${c.clientName?' · 👤 '+c.clientName:''}</div>
-        </div>
-        <div style="font-size:18px;margin-left:8px">${c.status==='urgent'?'🔴':c.status==='closed'?'⚫':'🟢'}</div>
+    const isToday=c.nextDate===today,isPast=c.nextDate&&c.nextDate<today&&c.status!=='closed';
+    const nextLabel=isToday?'TODAY':fmtDate(c.nextDate);
+    return`<div class="case-card ${c.status||'active'}">
+      <div class="case-number">
+        <span>${c.caseNo||'No Number'} ${c.court?'· '+c.court:''}</span>
+        <span class="status-badge ${c.status||'active'}">${c.status==='active'?'Active':c.status==='urgent'?'Urgent':'Closed'}</span>
       </div>
-      <div class="chips">
-        ${c.prevDate?`<span class="chip prev">⬅ Pichhli: ${fmt(c.prevDate)}</span>`:''}
-        ${c.nextDate?`<span class="chip ${isT?'td':'nx'}">📅 ${isT?'AAJ — ':''} Agli: ${fmt(c.nextDate)}${isPast?' ⚠️':''}</span>`:'<span class="chip" style="color:var(--t3)">📅 Date pending</span>'}
-        ${c.updatedBy?`<span class="chip up">✏️ ${c.updatedBy.split(' ')[0]}</span>`:''}
+      <div class="case-title">${c.title}</div>
+      <div class="case-info">${c.caseType||'Civil'}${c.clientName?' · '+c.clientName:''}</div>
+      <div class="date-row">
+        ${c.prevDate?`<div class="date-chip prev">⬅ Prev: ${fmtDate(c.prevDate)}</div>`:''}
+        <div class="date-chip ${isToday?'today':'next'}">📅 Next: ${c.nextDate?nextLabel+(isPast?' ⚠️':''):'Pending'}</div>
       </div>
-      ${c.notes?`<div style="font-size:12px;color:var(--t2);margin-top:7px;padding-top:7px;border-top:1px solid var(--bd)">${c.notes.substring(0,80)}${c.notes.length>80?'...':''}</div>`:''}
-      <div class="cas">
-        <button class="bs" onclick="viewCase('${c.id}')">👁 Detail</button>
-        <button class="bs gr" onclick="openCmt('${c.id}')">✏️ Update</button>
-        ${isSr?`<button class="bs" onclick="editCase('${c.id}')">✏ Edit</button><button class="bs rd" onclick="delCase('${c.id}')">🗑</button>`:''}
+      ${c.notes?`<div class="case-note">${c.notes.substring(0,100)}${c.notes.length>100?'...':''}</div>`:''}
+      ${c.updatedBy?`<div class="updated-by">Updated by ${c.updatedBy}</div>`:''}
+      <div class="case-actions">
+        <button class="action-btn view" onclick="viewCase('${c.id}')">View Details</button>
+        <button class="action-btn update" onclick="openUpdateModal('${c.id}')">+ Update</button>
+        ${sr?`<button class="action-btn edit" onclick="editCase('${c.id}')">Edit</button><button class="action-btn delete" onclick="deleteCase('${c.id}')">Delete</button>`:''}
       </div>
     </div>`;
   }).join('');
 }
 
-window.openCaseM=()=>{
-  document.getElementById('cmT').textContent='New Case';
-  document.getElementById('fCid').value='';
-  ['fCno','fYr','fTit','fCrt','fNotes','fPrev','fNext'].forEach(x=>document.getElementById(x).value='');
-  document.getElementById('fTyp').value='Civil';
-  document.getElementById('fStat').value='active';
-  document.getElementById('fNext').value=tStr();
-  popCS('fCli','');
-  openOv('cmOv');
+window.openModal=id=>{document.getElementById(id).classList.add('open');};
+window.closeModal=id=>{document.getElementById(id).classList.remove('open');};
+document.querySelectorAll('.modal-overlay').forEach(el=>el.addEventListener('click',e=>{if(e.target===el)el.classList.remove('open');}));
+
+window.openModal=id=>{
+  if(id==='modal-case'){
+    document.getElementById('case-modal-title').textContent='New Case';
+    document.getElementById('f-case-id').value='';
+    ['f-case-no','f-year','f-title','f-court','f-notes','f-prev-date','f-next-date'].forEach(x=>document.getElementById(x).value='');
+    document.getElementById('f-type').value='Civil';
+    document.getElementById('f-status').value='active';
+    document.getElementById('f-next-date').value=todayStr();
+    populateClientSelect('f-client','');
+  }
+  if(id==='modal-fee'){
+    document.getElementById('f-fee-date').value=todayStr();
+    document.getElementById('f-fee-amt').value='';
+    document.getElementById('f-fee-note').value='';
+    document.getElementById('f-fee-status').value='paid';
+    document.getElementById('f-fee-case').innerHTML='<option value="">— Select Case —</option>'+cases.map(c=>`<option value="${c.id}">${c.title}</option>`).join('');
+  }
+  if(id==='modal-client'){
+    document.getElementById('client-modal-title').textContent='Add Client';
+    ['f-cl-name','f-cl-phone','f-cl-addr','f-cl-notes'].forEach(x=>document.getElementById(x).value='');
+    document.getElementById('f-cl-id').value='';
+  }
+  document.getElementById(id).classList.add('open');
 };
 
 window.editCase=id=>{
-  const c=CC.find(x=>x.id===id);if(!c)return;
-  document.getElementById('cmT').textContent='Edit Case';
-  document.getElementById('fCid').value=c.id;
-  document.getElementById('fCno').value=c.caseNo||'';
-  document.getElementById('fYr').value=c.caseYear||'';
-  document.getElementById('fTit').value=c.title||'';
-  document.getElementById('fCrt').value=c.court||'';
-  document.getElementById('fTyp').value=c.caseType||'Civil';
-  document.getElementById('fPrev').value=c.prevDate||'';
-  document.getElementById('fNext').value=c.nextDate||'';
-  document.getElementById('fStat').value=c.status||'active';
-  document.getElementById('fNotes').value=c.notes||'';
-  popCS('fCli',c.clientId||'');
-  openOv('cmOv');
+  const c=cases.find(x=>x.id===id);if(!c)return;
+  document.getElementById('case-modal-title').textContent='Edit Case';
+  document.getElementById('f-case-id').value=c.id;
+  document.getElementById('f-case-no').value=c.caseNo||'';
+  document.getElementById('f-year').value=c.caseYear||'';
+  document.getElementById('f-title').value=c.title||'';
+  document.getElementById('f-court').value=c.court||'';
+  document.getElementById('f-type').value=c.caseType||'Civil';
+  document.getElementById('f-prev-date').value=c.prevDate||'';
+  document.getElementById('f-next-date').value=c.nextDate||'';
+  document.getElementById('f-status').value=c.status||'active';
+  document.getElementById('f-notes').value=c.notes||'';
+  populateClientSelect('f-client',c.clientId||'');
+  document.getElementById('modal-case').classList.add('open');
 };
 
 window.saveCase=async()=>{
-  const tit=document.getElementById('fTit').value.trim();
-  if(!tit){toast('Case title zaruri hai');return;}
-  const id=document.getElementById('fCid').value;
-  const cli=CLC.find(c=>c.id===document.getElementById('fCli').value);
-  const data={
-    caseNo:document.getElementById('fCno').value.trim(),
-    caseYear:document.getElementById('fYr').value.trim(),
-    title:tit,court:document.getElementById('fCrt').value.trim(),
-    caseType:document.getElementById('fTyp').value,
-    clientId:document.getElementById('fCli').value,
-    clientName:cli?cli.name:'',
-    prevDate:document.getElementById('fPrev').value,
-    nextDate:document.getElementById('fNext').value,
-    status:document.getElementById('fStat').value,
-    notes:document.getElementById('fNotes').value.trim(),
-    updatedBy:UP.name,updatedAt:serverTimestamp()
-  };
-  try{
-    if(id)await updateDoc(doc(db,'firms',FID,'cases',id),data);
-    else await addDoc(collection(db,'firms',FID,'cases'),data);
-    closeOv('cmOv');toast('✅ Case saved!');
-  }catch(er){toast('❌ '+er.message);}
+  const title=v('f-title');if(!title){toast('Case title is required');return;}
+  const id=v('f-case-id');
+  const cli=clients.find(c=>c.id===v('f-client'));
+  const data={caseNo:v('f-case-no'),caseYear:v('f-year'),title,court:v('f-court'),caseType:document.getElementById('f-type').value,clientId:v('f-client'),clientName:cli?cli.name:'',prevDate:v('f-prev-date'),nextDate:v('f-next-date'),status:document.getElementById('f-status').value,notes:v('f-notes'),updatedBy:UP.name,updatedAt:serverTimestamp()};
+  try{id?await updateDoc(doc(db,'firms',FID,'cases',id),data):await addDoc(collection(db,'firms',FID,'cases'),data);closeModal('modal-case');toast('✅ Case saved');}
+  catch(er){toast('Error: '+er.message);}
 };
 
-window.delCase=async id=>{
-  if(!confirm('Case delete karein?'))return;
-  await deleteDoc(doc(db,'firms',FID,'cases',id));toast('🗑 Case deleted');
+window.deleteCase=async id=>{
+  if(!confirm('Delete this case?'))return;
+  await deleteDoc(doc(db,'firms',FID,'cases',id));toast('Case deleted');
 };
 
 window.viewCase=async id=>{
-  const c=CC.find(x=>x.id===id);if(!c)return;
-  const cli=CLC.find(x=>x.id===c.clientId);
-  let cms=[];
-  try{
-    const cs=await getDocs(query(collection(db,'firms',FID,'comments'),where('caseId','==',id),orderBy('date','desc')));
-    cms=cs.docs.map(d=>({id:d.id,...d.data()}));
-  }catch(e){}
+  const c=cases.find(x=>x.id===id);if(!c)return;
+  const cli=clients.find(x=>x.id===c.clientId);
+  let cmts=[];
+  try{const s=await getDocs(query(collection(db,'firms',FID,'comments'),where('caseId','==',id),orderBy('date','desc')));cmts=s.docs.map(d=>({id:d.id,...d.data()}));}catch(e){}
   const ph=(cli?.phone||'').replace(/\D/g,'');
-  const wa_msg=encodeURIComponent('Namaskar '+(cli?.name||'')+' ji,\n\nAapke case "'+(c.title)+'" ki agli sunwai '+(c.nextDate?fmt(c.nextDate):'pending')+' ko hai.\n\nKripya samay par upasthit rahen.\n\nDhanyawad.');
-  const el=document.getElementById('dtC');
-  const isSr=UP?.role==='senior';
-  el.innerHTML=`
-  <div class="mhd"><h3 style="font-size:15px;line-height:1.3;flex:1;margin-right:8px">${c.title}</h3><button class="xb" onclick="closeOv('dtOv')">✕</button></div>
-  <!-- STATUS BAR -->
-  <div style="display:flex;gap:8px;margin-bottom:12px">
-    <div class="card" style="flex:1;padding:10px;text-align:center"><div style="font-size:11px;color:var(--t3)">Status</div><div style="font-weight:600;font-size:14px;color:${c.status==='urgent'?'var(--red)':c.status==='closed'?'var(--t3)':'var(--grn)'}">${c.status==='urgent'?'🔴 Urgent':c.status==='closed'?'⚫ Closed':'🟢 Active'}</div></div>
-    <div class="card" style="flex:1;padding:10px;text-align:center"><div style="font-size:11px;color:var(--t3)">Type</div><div style="font-weight:600;font-size:14px">${c.caseType}</div></div>
+  const waMsg=encodeURIComponent(`Dear ${cli?.name||'Client'},\n\nYour case "${c.title}" has a hearing scheduled on ${c.nextDate?fmtDate(c.nextDate):'TBD'}.\n\nPlease be present on time.\n\nRegards`);
+  const sr=UP?.role==='senior';
+  document.getElementById('detail-content').innerHTML=`
+  <div class="modal-header"><h3 style="font-size:16px;line-height:1.3;flex:1;margin-right:8px">${c.title}</h3><button class="modal-close" onclick="closeModal('modal-detail')">✕</button></div>
+  <div class="detail-grid">
+    <div class="detail-cell"><div class="dc-label">Case Number</div><div class="dc-value">${c.caseNo||'—'}</div></div>
+    <div class="detail-cell"><div class="dc-label">Case Type</div><div class="dc-value">${c.caseType}</div></div>
   </div>
-  <!-- CASE INFO -->
-  <div class="card" style="margin-bottom:8px">
-    <div style="font-size:11px;color:var(--t3);margin-bottom:4px">Case Details</div>
-    <div style="font-size:14px;font-weight:500">${c.caseNo||'No number'} ${c.caseYear?'('+c.caseYear+')':''}</div>
-    <div style="font-size:13px;color:var(--t2);margin-top:2px">🏛️ ${c.court||'Court nahi diya'}</div>
+  <div class="detail-grid">
+    <div class="detail-cell"><div class="dc-label">Court</div><div class="dc-value" style="font-size:13px">${c.court||'—'}</div></div>
+    <div class="detail-cell"><div class="dc-label">Status</div><div class="dc-value"><span class="status-badge ${c.status||'active'}">${c.status==='active'?'Active':c.status==='urgent'?'Urgent':'Closed'}</span></div></div>
   </div>
-  <!-- DATES -->
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px">
-    <div class="card" style="padding:10px;background:var(--s2)">
-      <div style="font-size:11px;color:var(--t3)">⬅ Pichhli Tarikh</div>
-      <div style="font-weight:500;font-size:14px;margin-top:3px">${c.prevDate?fmt(c.prevDate):'—'}</div>
-    </div>
-    <div class="card" style="padding:10px;background:var(--orgb)">
-      <div style="font-size:11px;color:var(--org)">📅 Agli Tarikh</div>
-      <div style="font-weight:700;color:var(--org);font-size:14px;margin-top:3px">${c.nextDate?fmt(c.nextDate):'Pending'}</div>
-    </div>
+  <div class="detail-grid">
+    <div class="detail-cell"><div class="dc-label">Previous Date</div><div class="dc-value">${c.prevDate?fmtDate(c.prevDate):'—'}</div></div>
+    <div class="detail-cell highlight"><div class="dc-label">Next Hearing</div><div class="dc-value">${c.nextDate?fmtDate(c.nextDate):'Pending'}</div></div>
   </div>
-  <!-- CLIENT + MESSAGING -->
-  ${cli?`<div class="card" style="margin-bottom:8px">
-    <div style="font-size:11px;color:var(--t3);margin-bottom:6px">👤 Client</div>
-    <div style="font-weight:600;font-size:15px">${cli.name}</div>
-    <div style="font-size:13px;color:var(--t2);margin-top:2px">📞 ${cli.phone||'Phone nahi diya'}</div>
-    ${cli.addr?`<div style="font-size:12px;color:var(--t3);margin-top:2px">📍 ${cli.addr}</div>`:''}
-    ${ph?`<div class="mr">
-      <a href="https://wa.me/91${ph}?text=${wa_msg}" target="_blank" class="mb2 wa">📱 WhatsApp</a>
-      <a href="sms:${cli.phone}?body=Namaskar ${encodeURIComponent(cli.name)} ji, aapki agli sunwai ${c.nextDate?fmt(c.nextDate):'pending'} ko hai." class="mb2 sm">💬 SMS</a>
-    </div>`:''}</div>`:''}
-  <!-- NOTES -->
-  ${c.notes?`<div class="card" style="margin-bottom:8px"><div style="font-size:11px;color:var(--t3);margin-bottom:4px">📝 Notes</div><div style="font-size:14px;line-height:1.5">${c.notes}</div></div>`:''}
-  <!-- LAST UPDATED -->
-  ${c.updatedBy?`<div style="font-size:12px;color:var(--t3);text-align:right;margin-bottom:8px">Last update: ${c.updatedBy}</div>`:''}
-  <!-- UPDATES / COMMENTS -->
-  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
-    <div style="font-size:15px;font-weight:600;color:var(--ac)">📋 Hearing Updates (${cms.length})</div>
-    <button class="bs gr" style="flex:none;padding:6px 12px" onclick="closeOv('dtOv');openCmt('${id}')">+ Update</button>
+  ${cli?`<div class="card" style="margin-bottom:10px">
+    <div style="font-size:12px;color:var(--text3);font-weight:600;margin-bottom:8px">CLIENT</div>
+    <div style="font-weight:700;font-size:15px">${cli.name}</div>
+    <div style="font-size:13px;color:var(--text2);margin-top:3px">📞 ${cli.phone||'—'}</div>
+    ${cli.addr?`<div style="font-size:12px;color:var(--text3);margin-top:2px">📍 ${cli.addr}</div>`:''}
+    ${ph?`<div class="msg-row">
+      <a href="https://wa.me/91${ph}?text=${waMsg}" target="_blank" class="msg-btn whatsapp">WhatsApp</a>
+      <a href="sms:${cli.phone}" class="msg-btn sms">Send SMS</a>
+    </div>`:''}
+  </div>`:''}
+  ${c.notes?`<div class="card" style="margin-bottom:10px"><div style="font-size:12px;color:var(--text3);font-weight:600;margin-bottom:6px">NOTES</div><div style="font-size:14px;line-height:1.5">${c.notes}</div></div>`:''}
+  <div class="section-title">
+    <span>Hearing Updates (${cmts.length})</span>
+    <button class="action-btn update" style="font-size:12px;padding:6px 12px" onclick="closeModal('modal-detail');openUpdateModal('${id}')">+ Add Update</button>
   </div>
-  ${cms.length?cms.map(m=>`<div class="cmi">
-    <div class="cmd">📅 ${fmt(m.date)}</div>
-    <div class="cmt">${m.text}</div>
-    ${m.newNextDate?`<div style="font-size:12px;color:var(--org);margin-top:4px;font-weight:500">📌 Next Date: ${fmt(m.newNextDate)}</div>`:''}
-    <div class="cmb">— ${m.by}</div>
-  </div>`).join(''):`<div style="text-align:center;color:var(--t3);font-size:13px;padding:1.5rem;background:var(--s2);border-radius:var(--rs)">Koi update nahi abhi</div>`}
+  ${cmts.length?cmts.map(m=>`<div class="comment-card">
+    <div class="comment-date">${fmtDate(m.date)}</div>
+    <div class="comment-text">${m.text}</div>
+    ${m.newNextDate?`<div class="comment-next">📅 New Next Date: ${fmtDate(m.newNextDate)}</div>`:''}
+    <div class="comment-by">— ${m.by}</div>
+  </div>`).join(''):`<div class="empty-state" style="padding:24px"><p>No updates yet</p></div>`}
   <div style="height:8px"></div>`;
-  openOv('dtOv');
+  document.getElementById('modal-detail').classList.add('open');
 };
 
-// ── COMMENTS ──
-window.openCmt=id=>{
-  document.getElementById('coCid').value=id;
-  document.getElementById('coD').value=tStr();
-  document.getElementById('coT').value='';
-  document.getElementById('coN').value='';
-  openOv('coOv');
+// COMMENTS
+window.openUpdateModal=id=>{
+  document.getElementById('cmt-case-id').value=id;
+  document.getElementById('cmt-date').value=todayStr();
+  document.getElementById('cmt-text').value='';
+  document.getElementById('cmt-next').value='';
+  document.getElementById('modal-comment').classList.add('open');
 };
-
-window.saveCmt=async()=>{
-  const txt=document.getElementById('coT').value.trim();
-  if(!txt){toast('Update likhein');return;}
-  const cid=document.getElementById('coCid').value,dt=document.getElementById('coD').value,nx=document.getElementById('coN').value;
+window.saveComment=async()=>{
+  const txt=v('cmt-text');if(!txt){toast('Please write an update');return;}
+  const cid=v('cmt-case-id'),dt=v('cmt-date'),nx=v('cmt-next');
   try{
     await addDoc(collection(db,'firms',FID,'comments'),{caseId:cid,date:dt,text:txt,newNextDate:nx,by:UP.name,at:serverTimestamp()});
-    if(nx){
-      const c=CC.find(x=>x.id===cid);
-      await updateDoc(doc(db,'firms',FID,'cases',cid),{prevDate:c?c.nextDate:'',nextDate:nx,updatedBy:UP.name,updatedAt:serverTimestamp()});
-    }
-    closeOv('coOv');toast('✅ Update saved — Senior ko turant dikh gaya!');
-  }catch(er){toast('❌ '+er.message);}
+    if(nx){const c=cases.find(x=>x.id===cid);await updateDoc(doc(db,'firms',FID,'cases',cid),{prevDate:c?c.nextDate:'',nextDate:nx,updatedBy:UP.name,updatedAt:serverTimestamp()});}
+    closeModal('modal-comment');toast('✅ Update saved — visible to Senior immediately');
+  }catch(er){toast('Error: '+er.message);}
 };
 
-// ── CALENDAR ──
-window.chMon=d=>{calDt.setMonth(calDt.getMonth()+d);renderCal();};
-function renderCal(sel=null){
-  const y=calDt.getFullYear(),m=calDt.getMonth();
-  const mn=['January','February','March','April','May','June','July','August','September','October','November','December'];
-  document.getElementById('cLbl').textContent=mn[m]+' '+y;
-  const hd=new Set(CC.map(c=>c.nextDate).filter(Boolean)),td=tStr();
-  const fd=new Date(y,m,1).getDay(),dim=new Date(y,m+1,0).getDate();
-  const g=document.getElementById('cGrid');
-  const dn=['Su','Mo','Tu','We','Th','Fr','Sa'];
-  g.innerHTML=dn.map(d=>`<div class="cdh">${d}</div>`).join('');
-  for(let i=0;i<fd;i++)g.innerHTML+=`<div class="cd em"></div>`;
-  for(let d=1;d<=dim;d++){
+// CALENDAR
+window.changeMonth=d=>{calDate.setMonth(calDate.getMonth()+d);renderCalendar();};
+function renderCalendar(sel=null){
+  const y=calDate.getFullYear(),m=calDate.getMonth();
+  const months=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  document.getElementById('cal-month').textContent=months[m]+' '+y;
+  const hearingDates=new Set(cases.map(c=>c.nextDate).filter(Boolean)),today=todayStr();
+  const firstDay=new Date(y,m,1).getDay(),daysInMonth=new Date(y,m+1,0).getDate();
+  const g=document.getElementById('cal-grid');
+  g.innerHTML=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d=>`<div class="cal-day-header">${d}</div>`).join('');
+  for(let i=0;i<firstDay;i++)g.innerHTML+=`<div class="cal-day empty"></div>`;
+  for(let d=1;d<=daysInMonth;d++){
     const ds=`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
-    g.innerHTML+=`<div class="cd${ds===td?' tdy':''}${hd.has(ds)?' hc':''}${ds===sel?' sl':''}" onclick="selDt('${ds}')">${d}</div>`;
+    g.innerHTML+=`<div class="cal-day${ds===today?' today':''}${hearingDates.has(ds)?' has-hearing':''}${ds===sel?' selected':''}" onclick="selectDate('${ds}')">${d}</div>`;
   }
-  if(sel)showH(sel);
+  if(sel)showHearings(sel);
 }
-window.selDt=ds=>renderCal(ds);
-function showH(ds){
-  const list=CC.filter(c=>c.nextDate===ds),el=document.getElementById('hList');
-  if(!list.length){el.innerHTML=`<div style="text-align:center;padding:1.5rem;color:var(--t3);font-size:14px">📭 ${fmt(ds)} ko koi hearing nahi</div>`;return;}
-  el.innerHTML=`<div style="font-size:13px;font-weight:500;color:var(--ac);margin-bottom:10px">📅 ${fmt(ds)} — ${list.length} Hearing(s)</div>`+
-    list.map(c=>`<div class="hi${c.status==='urgent'?' ur':''}">
+window.selectDate=ds=>renderCalendar(ds);
+function showHearings(ds){
+  const list=cases.filter(c=>c.nextDate===ds),el=document.getElementById('hearing-list');
+  if(!list.length){el.innerHTML=`<div class="empty-state" style="padding:24px"><p>No hearings on ${fmtDate(ds)}</p></div>`;return;}
+  el.innerHTML=`<div style="font-weight:600;font-size:14px;color:var(--navy);margin-bottom:10px">${fmtDate(ds)} — ${list.length} Hearing${list.length>1?'s':''}</div>`+
+    list.map(c=>`<div class="hearing-item${c.status==='urgent'?' urgent':''}">
       <div style="display:flex;align-items:center;justify-content:space-between">
-        <div style="flex:1">
-          <div style="font-weight:500;font-size:14px">${c.title}</div>
-          <div style="font-size:12px;color:var(--t2);margin-top:2px">${c.caseNo||''} · ${c.court||''}</div>
-          ${c.clientName?`<div style="font-size:12px;color:var(--t2)">👤 ${c.clientName}</div>`:''}
+        <div style="flex:1"><div style="font-weight:600;font-size:14px">${c.title}</div>
+        <div style="font-size:12px;color:var(--text2);margin-top:2px">${c.caseNo?c.caseNo+' · ':''}${c.court||''}</div>
+        ${c.clientName?`<div style="font-size:12px;color:var(--text2)">👤 ${c.clientName}</div>`:''}
         </div>
-        <button class="bs" style="flex:none;padding:5px 10px" onclick="viewCase('${c.id}')">👁 Detail</button>
+        <button class="action-btn view" style="flex:none;padding:6px 10px;font-size:12px" onclick="viewCase('${c.id}')">View</button>
       </div>
     </div>`).join('');
 }
 
-// ── CLIENTS ──
-window.openCliM=()=>{
-  document.getElementById('clT').textContent='New Client';
-  ['clNm','clPh','clAd','clNo'].forEach(x=>document.getElementById(x).value='');
-  document.getElementById('clId').value='';
-  openOv('clOv');
-};
-
+// CLIENTS
 window.renderClients=(s='')=>{
-  let list=[...CLC];
+  let list=[...clients];
   if(s){const q=s.toLowerCase();list=list.filter(c=>(c.name||'').toLowerCase().includes(q)||(c.phone||'').includes(q));}
-  const el=document.getElementById('clList');
-  if(!list.length){el.innerHTML='<div class="emp"><div class="ei">👥</div><p>Koi client nahi</p></div>';return;}
-  const isSr=UP?.role==='senior';
+  const el=document.getElementById('clients-list'),sr=UP?.role==='senior';
+  if(!list.length){el.innerHTML='<div class="empty-state"><div class="empty-icon">👥</div><p>No clients yet</p></div>';return;}
   el.innerHTML=list.map(c=>{
     const ini=c.name.split(' ').map(w=>w[0]).join('').substring(0,2).toUpperCase();
-    const cnt=CC.filter(ca=>ca.clientId===c.id).length;
+    const cnt=cases.filter(ca=>ca.clientId===c.id).length;
     const ph=(c.phone||'').replace(/\D/g,'');
-    const wa_msg=encodeURIComponent('Namaskar '+c.name+' ji, aapke case ki agli sunwai ke baare mein sampark kar rahe hain.');
     return`<div class="card">
       <div style="display:flex;align-items:center;gap:12px">
-        <div class="av">${ini}</div>
+        <div class="client-avatar">${ini}</div>
         <div style="flex:1">
-          <div style="font-weight:600;font-size:15px">${c.name}</div>
-          <div style="font-size:13px;color:var(--t2);margin-top:2px">📞 ${c.phone||'—'} · ${cnt} case(s)</div>
-          ${c.addr?`<div style="font-size:12px;color:var(--t3)">📍 ${c.addr}</div>`:''}
+          <div style="font-weight:700;font-size:15px">${c.name}</div>
+          <div style="font-size:13px;color:var(--text2);margin-top:2px">📞 ${c.phone||'—'}</div>
+          <div style="font-size:12px;color:var(--text3)">${cnt} case${cnt!==1?'s':''}</div>
         </div>
-        ${isSr?`<div style="display:flex;gap:6px"><button class="bs" style="flex:none;padding:4px 8px;font-size:11px" onclick="editCli('${c.id}')">✏</button><button class="bs rd" style="flex:none;padding:4px 8px;font-size:11px" onclick="delCli('${c.id}')">🗑</button></div>`:''}
+        ${sr?`<div style="display:flex;gap:6px">
+          <button class="action-btn edit" style="padding:5px 9px;font-size:12px" onclick="editClient('${c.id}')">Edit</button>
+          <button class="action-btn delete" style="padding:5px 9px;font-size:12px" onclick="deleteClient('${c.id}')">Del</button>
+        </div>`:''}
       </div>
-      ${ph?`<div class="mr">
-        <a href="https://wa.me/91${ph}?text=${wa_msg}" target="_blank" class="mb2 wa">📱 WhatsApp</a>
-        <a href="sms:${c.phone}" class="mb2 sm">💬 SMS</a>
+      ${ph?`<div class="msg-row">
+        <a href="https://wa.me/91${ph}?text=${encodeURIComponent('Dear '+c.name+', regarding your case hearing schedule.')}" target="_blank" class="msg-btn whatsapp">📱 WhatsApp</a>
+        <a href="sms:${c.phone}" class="msg-btn sms">💬 SMS</a>
       </div>`:''}
-      ${c.notes?`<div style="font-size:12px;color:var(--t2);margin-top:8px;padding-top:8px;border-top:1px solid var(--bd)">${c.notes}</div>`:''}
+      ${c.notes?`<div style="font-size:12px;color:var(--text2);margin-top:8px;padding-top:8px;border-top:1px solid var(--border)">${c.notes}</div>`:''}
     </div>`;
   }).join('');
 };
-
-window.editCli=id=>{
-  const c=CLC.find(x=>x.id===id);if(!c)return;
-  document.getElementById('clT').textContent='Edit Client';
-  document.getElementById('clId').value=c.id;
-  document.getElementById('clNm').value=c.name||'';
-  document.getElementById('clPh').value=c.phone||'';
-  document.getElementById('clAd').value=c.addr||'';
-  document.getElementById('clNo').value=c.notes||'';
-  openOv('clOv');
+window.editClient=id=>{
+  const c=clients.find(x=>x.id===id);if(!c)return;
+  document.getElementById('client-modal-title').textContent='Edit Client';
+  document.getElementById('f-cl-id').value=c.id;
+  document.getElementById('f-cl-name').value=c.name||'';
+  document.getElementById('f-cl-phone').value=c.phone||'';
+  document.getElementById('f-cl-addr').value=c.addr||'';
+  document.getElementById('f-cl-notes').value=c.notes||'';
+  document.getElementById('modal-client').classList.add('open');
 };
-
-window.saveCli=async()=>{
-  const nm=document.getElementById('clNm').value.trim();
-  if(!nm){toast('Naam zaruri hai');return;}
-  const id=document.getElementById('clId').value;
-  const data={name:nm,phone:document.getElementById('clPh').value.trim(),addr:document.getElementById('clAd').value.trim(),notes:document.getElementById('clNo').value.trim(),updatedAt:serverTimestamp()};
-  try{
-    if(id)await updateDoc(doc(db,'firms',FID,'clients',id),data);
-    else await addDoc(collection(db,'firms',FID,'clients'),data);
-    closeOv('clOv');toast('✅ Client saved!');
-  }catch(er){toast('❌ '+er.message);}
+window.saveClient=async()=>{
+  const nm=v('f-cl-name');if(!nm){toast('Name is required');return;}
+  const id=v('f-cl-id');
+  const data={name:nm,phone:v('f-cl-phone'),addr:v('f-cl-addr'),notes:v('f-cl-notes'),updatedAt:serverTimestamp()};
+  try{id?await updateDoc(doc(db,'firms',FID,'clients',id),data):await addDoc(collection(db,'firms',FID,'clients'),data);closeModal('modal-client');toast('✅ Client saved');}
+  catch(er){toast('Error: '+er.message);}
 };
-
-window.delCli=async id=>{
-  if(!confirm('Client delete karein?'))return;
-  await deleteDoc(doc(db,'firms',FID,'clients',id));toast('🗑 Deleted');
+window.deleteClient=async id=>{
+  if(!confirm('Delete this client?'))return;
+  await deleteDoc(doc(db,'firms',FID,'clients',id));toast('Client deleted');
 };
-
-function popCS(sid,selId){
-  const s=document.getElementById(sid);
-  s.innerHTML='<option value="">-- Client chunein --</option>'+CLC.map(c=>`<option value="${c.id}"${c.id===selId?' selected':''}>${c.name}</option>`).join('');
+function populateClientSelect(sid,selId){
+  document.getElementById(sid).innerHTML='<option value="">— Select Client —</option>'+clients.map(c=>`<option value="${c.id}"${c.id===selId?' selected':''}>${c.name}</option>`).join('');
 }
 
-// ── FEES ──
-window.openFeeM=()=>{
-  document.getElementById('feDt').value=tStr();
-  document.getElementById('feAm').value='';
-  document.getElementById('feNo').value='';
-  document.getElementById('feSt').value='paid';
-  document.getElementById('feCs').innerHTML='<option value="">-- Case chunein --</option>'+CC.map(c=>`<option value="${c.id}">${c.title}</option>`).join('');
-  openOv('feOv');
-};
-
+// FEES
 function renderFees(){
-  const pd=FC2.filter(f=>f.status==='paid').reduce((s,f)=>s+Number(f.amount||0),0);
-  const pe=FC2.filter(f=>f.status==='pending').reduce((s,f)=>s+Number(f.amount||0),0);
-  document.getElementById('fSum').innerHTML=`<div class="fb"><div style="font-size:12px;opacity:.6;margin-bottom:3px">Total Paid</div><div class="ft">₹${pd.toLocaleString('en-IN')}</div><div class="fgr"><div class="fm"><div class="fmv">₹${pd.toLocaleString('en-IN')}</div><div class="fml">Paid ✅</div></div><div class="fm"><div class="fmv">₹${pe.toLocaleString('en-IN')}</div><div class="fml">Pending ⏳</div></div></div></div>`;
-  document.getElementById('fList').innerHTML=FC2.length?FC2.sort((a,b)=>b.date>a.date?1:-1).map(f=>{
-    const c=CC.find(ca=>ca.id===f.caseId);
-    return`<div class="card" style="display:flex;align-items:center;justify-content:space-between;padding:12px">
-      <div><div style="font-size:14px;font-weight:500">${c?c.title:'Unknown case'}</div><div style="font-size:12px;color:var(--t2)">${f.note||''} · ${fmt(f.date)}</div></div>
-      <div style="text-align:right"><div style="font-weight:700;color:${f.status==='paid'?'var(--grn)':'var(--org)'}">₹${Number(f.amount).toLocaleString('en-IN')}</div><div style="font-size:11px;color:var(--t3)">${f.status}</div></div>
+  const paid=fees.filter(f=>f.status==='paid').reduce((s,f)=>s+Number(f.amount||0),0);
+  const pend=fees.filter(f=>f.status==='pending').reduce((s,f)=>s+Number(f.amount||0),0);
+  document.getElementById('fee-summary').innerHTML=`<div class="fee-banner">
+    <div class="fee-total-label">Total Fees Received</div>
+    <div class="fee-total-amount">₹${paid.toLocaleString('en-IN')}</div>
+    <div class="fee-grid">
+      <div class="fee-cell"><div class="fee-cell-val">₹${paid.toLocaleString('en-IN')}</div><div class="fee-cell-label">Received ✅</div></div>
+      <div class="fee-cell"><div class="fee-cell-val">₹${pend.toLocaleString('en-IN')}</div><div class="fee-cell-label">Pending ⏳</div></div>
+    </div>
+  </div>`;
+  document.getElementById('fee-list').innerHTML=fees.length?fees.sort((a,b)=>b.date>a.date?1:-1).map(f=>{
+    const c=cases.find(ca=>ca.id===f.caseId);
+    return`<div class="fee-item">
+      <div><div style="font-weight:600;font-size:14px">${c?c.title:'Unknown Case'}</div><div style="font-size:12px;color:var(--text2)">${f.note||''} · ${fmtDate(f.date)}</div></div>
+      <div style="text-align:right"><div class="fee-amount ${f.status}">₹${Number(f.amount).toLocaleString('en-IN')}</div><div style="font-size:11px;color:var(--text3)">${f.status==='paid'?'Paid':'Pending'}</div></div>
     </div>`;
-  }).join(''):'<div class="emp"><div class="ei">💰</div><p>Koi fee record nahi</p></div>';
+  }).join(''):'<div class="empty-state"><div class="empty-icon">💰</div><p>No fee records yet</p></div>';
 }
-
 window.saveFee=async()=>{
-  const am=document.getElementById('feAm').value;
-  if(!am){toast('Amount likhein');return;}
-  await addDoc(collection(db,'firms',FID,'fees'),{caseId:document.getElementById('feCs').value,amount:am,status:document.getElementById('feSt').value,date:document.getElementById('feDt').value,note:document.getElementById('feNo').value.trim(),createdAt:serverTimestamp()});
-  closeOv('feOv');toast('✅ Fee saved!');
+  const amt=v('f-fee-amt');if(!amt){toast('Amount is required');return;}
+  await addDoc(collection(db,'firms',FID,'fees'),{caseId:v('f-fee-case'),amount:amt,status:document.getElementById('f-fee-status').value,date:v('f-fee-date'),note:v('f-fee-note'),createdAt:serverTimestamp()});
+  closeModal('modal-fee');toast('✅ Fee record saved');
 };
 
-// ── TEAM ──
+// TEAM
 function renderTeam(){
-  const el=document.getElementById('jList');
-  if(!JC.length){el.innerHTML='<div class="emp"><div class="ei">👤</div><p>Koi junior nahi abhi<br><small>Code share karein tab join honge</small></p></div>';return;}
-  el.innerHTML=`<div style="font-size:14px;font-weight:500;color:var(--ac);margin-bottom:10px">Team Members (${JC.length})</div>`+
-    JC.map(j=>`<div class="card" style="display:flex;align-items:center;justify-content:space-between;padding:13px">
-      <div style="display:flex;align-items:center;gap:12px">
-        <div class="av" style="width:38px;height:38px;font-size:14px;background:var(--s2);color:var(--ac2)">${(j.name||'?').substring(0,2).toUpperCase()}</div>
+  const el=document.getElementById('team-list');
+  if(!members.length){el.innerHTML='<div class="empty-state"><div class="empty-icon">👤</div><p>No team members yet<br>Share the join code with juniors</p></div>';return;}
+  el.innerHTML=`<div style="font-weight:700;font-size:14px;color:var(--navy);margin-bottom:10px">Team Members (${members.length})</div>`+
+    members.map(m=>`<div class="member-card">
+      <div class="member-info">
+        <div class="member-avatar">${(m.name||'?').substring(0,2).toUpperCase()}</div>
         <div>
-          <div style="font-weight:500;font-size:15px">${j.name||'Unknown'}</div>
-          <div style="font-size:12px;color:var(--t3)">${j.email||''}</div>
-          <div style="font-size:12px;margin-top:2px;color:${j.active?'var(--grn)':'var(--red)'}">${j.active?'🟢 Active':'🔴 Access Off'}</div>
+          <div class="member-name">${m.name||'Unknown'}</div>
+          <div style="font-size:12px;color:var(--text3)">${m.email||''}</div>
+          <div class="member-status ${m.active?'active':'inactive'}">${m.active?'● Active':'● Access Off'}</div>
         </div>
       </div>
-      <label class="tw"><input type="checkbox" ${j.active?'checked':''} onchange="togJr('${j.id}',this.checked)"/><span class="tt"></span></label>
+      <label class="toggle"><input type="checkbox" ${m.active?'checked':''} onchange="toggleMember('${m.id}',this.checked)"/><span class="toggle-track"></span></label>
     </div>`).join('');
 }
-
-window.togJr=async(id,v)=>{
-  try{
-    await updateDoc(doc(db,'firms',FID,'members',id),{active:v});
-    try{await updateDoc(doc(db,'users',id),{active:v});}catch(e){}
-    toast(v?'🟢 Access on kar diya':'🔴 Access off kar diya');
-  }catch(e){toast('❌ Error: '+e.message);}
-};
-
-window.cpCode=async()=>{
-  try{const s=await getDoc(doc(db,'firms',FID));const c=s.data().joinCode;if(navigator.clipboard)navigator.clipboard.writeText(c);toast('📋 Code copy hua: '+c);}
+window.toggleMember=async(id,v2)=>{
+  try{await updateDoc(doc(db,'firms',FID,'members',id),{active:v2});try{await updateDoc(doc(db,'users',id),{active:v2});}catch(e){}toast(v2?'✅ Access enabled':'🔴 Access revoked');}
   catch(e){toast('Error: '+e.message);}
 };
-
-window.rgCode=async()=>{
-  if(!confirm('Naya code banayein? Purana code kaam nahi karega.'))return;
+window.copyCode=async()=>{
+  const s=await getDoc(doc(db,'firms',FID));const c=s.data().joinCode;
+  if(navigator.clipboard)navigator.clipboard.writeText(c);toast('📋 Code copied: '+c);
+};
+window.regenCode=async()=>{
+  if(!confirm('Generate new code? Old code will stop working.'))return;
   const nc=Math.floor(100000+Math.random()*900000).toString();
   await updateDoc(doc(db,'firms',FID),{joinCode:nc});
-  document.getElementById('fcD').textContent=nc;
-  toast('🔑 Naya code: '+nc);
+  document.getElementById('join-code-display').textContent=nc;
+  toast('🔑 New code: '+nc);
+};
+window.shareCode=async()=>{
+  const s=await getDoc(doc(db,'firms',FID));const c=s.data().joinCode;
+  const msg=`⚖️ Join Vakeel Saathi App\n\nFirm Join Code: ${c}\n\nApp: https://advocate-afk.github.io/vakeel-saathi\n\nSteps:\n1. Open the link\n2. Register your account\n3. Select role: Junior\n4. Enter code: ${c}`;
+  if(navigator.share)navigator.share({title:'Vakeel Saathi',text:msg});
+  else{if(navigator.clipboard)navigator.clipboard.writeText(msg);toast('📋 Share message copied!');}
 };
 
-window.shrCode=async()=>{
-  try{
-    const s=await getDoc(doc(db,'firms',FID));
-    const c=s.data().joinCode;
-    const msg=`⚖️ Vakeel Saathi App mein join karein!\n\nFirm Join Code: ${c}\n\nApp link: https://pcsharma-jpg.github.io/vakeel-saathi\n\nSteps:\n1. Link kholo\n2. Register karein\n3. Role: Junior chunein\n4. Code daalein: ${c}`;
-    if(navigator.share)await navigator.share({title:'Vakeel Saathi Join Code',text:msg});
-    else{if(navigator.clipboard)navigator.clipboard.writeText(msg);toast('📋 Share message copy hua!');}
-  }catch(e){}
+// IMPORT
+window.downloadTemplate=()=>{
+  const rows=[
+    ['Client Name *','Client Phone','Case Number','Case Title *','Court','Case Type','Previous Date (DD-MM-YYYY)','Next Hearing Date * (DD-MM-YYYY)','Status','Notes','Address','Fee Amount'],
+    ['Ram Prasad Sharma','9876543210','CIV/2024/042','Ram Prasad vs State of UK','District Court, Rishikesh','Civil','15-01-2025','22-06-2025','active','Property boundary dispute','Rishikesh','15000'],
+    ['Sita Devi','9765432109','FAM/2024/018','Sita Devi Maintenance Matter','Family Court, Haridwar','Family','10-02-2025','18-06-2025','urgent','Maintenance pending','Haridwar','8000'],
+  ];
+  const csv=rows.map(r=>r.map(v=>'"'+String(v||'').replace(/"/g,'""')+'"').join(',')).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8;'}));a.download='vakeel_import_template.csv';a.click();
+  toast('Template downloaded');
 };
-
-// ── IMPORT / EXPORT ──
-window.dlTemplate=()=>{
-  const h=['Client Name ★','Client Phone','Case Number','Case Title ★','Court','Case Type','Previous Date (DD-MM-YYYY)','Next Hearing Date ★ (DD-MM-YYYY)','Status (active/urgent/closed)','Notes','Client Address','Fee Amount'];
-  const s1=['Ram Prasad Sharma','9876543210','CIV/2024/042','Ram Prasad vs State of UK','District Court, Rishikesh','Civil','15-01-2025','22-06-2025','active','Property dispute — documents submitted','Rishikesh','15000'];
-  const s2=['Sita Devi','9765432109','FAM/2024/018','Sita Devi Maintenance','Family Court, Haridwar','Family','10-02-2025','18-06-2025','urgent','Maintenance pending','Haridwar','8000'];
-  const csv=[h,s1,s2].map(r=>r.map(v=>'"'+String(v||'').replace(/"/g,'""')+'"').join(',')).join('\n');
-  const blob=new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8;'});
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='vakeel_import_template.csv';a.click();
-  toast('📋 Template download ho raha hai');
-};
-
 window.importFile=input=>{
   const file=input.files[0];if(!file)return;
-  const prog=document.getElementById('impProg'),err=document.getElementById('impErr');
-  prog.style.display='none';err.style.display='none';
+  const pr=document.getElementById('import-progress'),er=document.getElementById('import-error');
+  pr.style.display='none';er.style.display='none';
   const reader=new FileReader();
   reader.onload=async e=>{
-    try{
-      const rows=parseCSV(e.target.result);
-      await processImport(rows);
-    }catch(ex){err.innerHTML='❌ '+ex.message;err.style.display='block';}
+    try{await processImport(parseCSV(e.target.result));}
+    catch(ex){er.innerHTML='❌ '+ex.message;er.style.display='block';}
     input.value='';
   };
   reader.readAsText(file,'UTF-8');
 };
-
-function parseCSV(txt){
-  return txt.replace(/\r\n/g,'\n').replace(/\r/g,'\n').split('\n').map(line=>{
-    const cells=[];let cur='',inQ=false;
-    for(let i=0;i<line.length;i++){
-      const ch=line[i];
-      if(ch==='"'){if(inQ&&line[i+1]==='"'){cur+='"';i++;}else inQ=!inQ;}
-      else if(ch===','&&!inQ){cells.push(cur.trim());cur='';}
-      else cur+=ch;
-    }
-    cells.push(cur.trim());return cells;
-  }).filter(r=>r.some(c=>c));
-}
-
-function parseDate(str){
-  if(!str)return'';str=String(str).trim();
-  let m=str.match(/^(\d{1,2})[-\/](\d{1,2})[-\/](\d{4})$/);
-  if(m)return`${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`;
-  m=str.match(/^(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})$/);
-  if(m)return`${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`;
-  return'';
-}
-
+function parseCSV(txt){return txt.replace(/\r\n/g,'\n').replace(/\r/g,'\n').split('\n').map(line=>{const cells=[];let cur='',inQ=false;for(let i=0;i<line.length;i++){const ch=line[i];if(ch==='"'){if(inQ&&line[i+1]==='"'){cur+='"';i++;}else inQ=!inQ;}else if(ch===','&&!inQ){cells.push(cur.trim());cur='';}else cur+=ch;}cells.push(cur.trim());return cells;}).filter(r=>r.some(c=>c));}
+function parseDate(s){if(!s)return'';s=String(s).trim();let m=s.match(/^(\d{1,2})[-\/](\d{1,2})[-\/](\d{4})$/);if(m)return`${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`;m=s.match(/^(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})$/);if(m)return`${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`;return'';}
 async function processImport(rows){
-  if(!rows||rows.length<2)throw new Error('File mein data nahi mila');
-  let hdrIdx=-1;
-  for(let i=0;i<Math.min(rows.length,5);i++){
-    const r=rows[i].map(c=>String(c||'').toLowerCase());
-    if(r.some(c=>c.includes('client')||c.includes('case title')||c.includes('title'))){hdrIdx=i;break;}
-  }
-  if(hdrIdx<0)throw new Error('Header row nahi mili. Template use karein.');
-  const hdrs=rows[hdrIdx].map(c=>String(c||'').toLowerCase().replace(/[★*\s\(\)]+/g,''));
-  const col=(...kw)=>{for(const k of kw){const i=hdrs.findIndex(h=>h.includes(k));if(i>=0)return i;}return-1;};
-  const iCN=col('clientname','client'),iPh=col('phone','mobile'),iCNo=col('casenumber','caseno'),iTit=col('casetitle','title'),iCrt=col('court','tribunal'),iTyp=col('casetype','type'),iPrv=col('previous','prev'),iNxt=col('nexthearing','nextdate','next'),iSt=col('status'),iNt=col('notes','remarks'),iAd=col('address','addr'),iFe=col('feeamount','fee','amount');
-  if(iTit<0&&iCN<0)throw new Error('Case Title column nahi mila. Template use karein.');
-  let nC=0,nCl=0,sk=0,warns=[];
-  for(let i=hdrIdx+1;i<rows.length;i++){
-    const r=rows[i];
-    if(!r||r.every(c=>!String(c||'').trim())){sk++;continue;}
-    const cliName=iCN>=0?String(r[iCN]||'').trim():'';
-    const caseTitle=iTit>=0?String(r[iTit]||'').trim():cliName;
-    if(!caseTitle){sk++;continue;}
-    // Find or create client
-    let cliId='',cliNameSaved='';
-    if(cliName){
-      // Check existing clients in cache
-      let existCli=CLC.find(c=>c.name.toLowerCase()===cliName.toLowerCase());
-      if(!existCli){
-        try{
-          const cr=await addDoc(collection(db,'firms',FID,'clients'),{name:cliName,phone:iPh>=0?String(r[iPh]||'').trim():'',addr:iAd>=0?String(r[iAd]||'').trim():'',notes:'',updatedAt:serverTimestamp()});
-          cliId=cr.id;cliNameSaved=cliName;nCl++;
-        }catch(e){}
-      }else{cliId=existCli.id;cliNameSaved=existCli.name;}
+  if(!rows||rows.length<2)throw new Error('No data found in file');
+  let hi=-1;
+  for(let i=0;i<Math.min(rows.length,5);i++){const r=rows[i].map(c=>String(c||'').toLowerCase());if(r.some(c=>c.includes('client')||c.includes('title'))){hi=i;break;}}
+  if(hi<0)throw new Error('Header row not found. Please use the template.');
+  const h=rows[hi].map(c=>String(c||'').toLowerCase().replace(/[★*\s\(\)]+/g,''));
+  const col=(...kw)=>{for(const k of kw){const i=h.findIndex(x=>x.includes(k));if(i>=0)return i;}return-1;};
+  const iCN=col('clientname','client'),iPh=col('phone'),iNo=col('casenumber','caseno'),iT=col('casetitle','title'),iCt=col('court'),iTy=col('casetype','type'),iPr=col('previous','prev'),iNx=col('nexthearing','nextdate','next'),iSt=col('status'),iNt=col('notes'),iAd=col('address'),iFe=col('feeamount','fee','amount');
+  let nC=0,nCl=0,sk=0;
+  for(let i=hi+1;i<rows.length;i++){
+    const r=rows[i];if(!r||r.every(c=>!String(c||'').trim())){sk++;continue;}
+    const cn=iCN>=0?String(r[iCN]||'').trim():'',ct=iT>=0?String(r[iT]||'').trim():cn;
+    if(!ct){sk++;continue;}
+    let cid='',cnm='';
+    if(cn){
+      let ec=clients.find(c=>c.name.toLowerCase()===cn.toLowerCase());
+      if(!ec){try{const cr=await addDoc(collection(db,'firms',FID,'clients'),{name:cn,phone:iPh>=0?String(r[iPh]||'').trim():'',addr:iAd>=0?String(r[iAd]||'').trim():'',notes:'',updatedAt:serverTimestamp()});cid=cr.id;cnm=cn;nCl++;}catch(e){}}
+      else{cid=ec.id;cnm=ec.name;}
     }
-    const nextDate=iNxt>=0?parseDate(String(r[iNxt]||'')):' ';
-    const prevDate=iPrv>=0?parseDate(String(r[iPrv]||'')):'';
-    if(iNxt>=0&&r[iNxt]&&!nextDate)warns.push(`Row ${i+1}: Date "${r[iNxt]}" samajh nahi aya`);
-    let status=iSt>=0?String(r[iSt]||'').trim().toLowerCase():'active';
-    if(!['active','urgent','closed'].includes(status))status='active';
-    let caseType=iTyp>=0?String(r[iTyp]||'').trim():'Civil';
-    const validTypes=['Civil','Criminal','Family','Property','Service Matter','Consumer','Revenue','Other'];
-    const matched=validTypes.find(t=>t.toLowerCase()===caseType.toLowerCase());
-    caseType=matched||'Civil';
-    // Check duplicate
-    if(CC.find(c=>c.title===caseTitle&&c.nextDate===nextDate)){sk++;continue;}
+    const nd=iNx>=0?parseDate(String(r[iNx]||'')):'',pd=iPr>=0?parseDate(String(r[iPr]||'')):'';
+    let st=iSt>=0?String(r[iSt]||'').trim().toLowerCase():'active';
+    if(!['active','urgent','closed'].includes(st))st='active';
+    const vt=['Civil','Criminal','Family','Property','Service Matter','Consumer','Revenue','Other'];
+    let ty=iTy>=0?String(r[iTy]||'').trim():'Civil';
+    ty=vt.find(t=>t.toLowerCase()===ty.toLowerCase())||'Civil';
+    if(cases.find(c=>c.title===ct&&c.nextDate===nd)){sk++;continue;}
     try{
-      const cr=await addDoc(collection(db,'firms',FID,'cases'),{caseNo:iCNo>=0?String(r[iCNo]||'').trim():'',title:caseTitle,court:iCrt>=0?String(r[iCrt]||'').trim():'',caseType,clientId:cliId,clientName:cliNameSaved,prevDate,nextDate,status,notes:iNt>=0?String(r[iNt]||'').trim():'',updatedBy:'Excel Import',updatedAt:serverTimestamp()});
+      const cr=await addDoc(collection(db,'firms',FID,'cases'),{caseNo:iNo>=0?String(r[iNo]||'').trim():'',title:ct,court:iCt>=0?String(r[iCt]||'').trim():'',caseType:ty,clientId:cid,clientName:cnm,prevDate:pd,nextDate:nd,status:st,notes:iNt>=0?String(r[iNt]||'').trim():'',updatedBy:'Excel Import',updatedAt:serverTimestamp()});
       nC++;
-      // Fee
-      const feAmt=iFe>=0?String(r[iFe]||'').replace(/[₹,\s]/g,'').trim():'';
-      if(feAmt&&!isNaN(feAmt)&&Number(feAmt)>0){
-        await addDoc(collection(db,'firms',FID,'fees'),{caseId:cr.id,amount:feAmt,status:'pending',date:nextDate||tStr(),note:'Excel Import',createdAt:serverTimestamp()});
-      }
+      const fa=iFe>=0?String(r[iFe]||'').replace(/[₹,\s]/g,'').trim():'';
+      if(fa&&!isNaN(fa)&&Number(fa)>0)await addDoc(collection(db,'firms',FID,'fees'),{caseId:cr.id,amount:fa,status:'pending',date:nd||todayStr(),note:'Imported',createdAt:serverTimestamp()});
     }catch(e){}
   }
-  const prog=document.getElementById('impProg');
-  prog.innerHTML=`✅ Import complete!<br>📁 ${nC} cases add hue<br>👥 ${nCl} new clients<br>⏭ ${sk} rows skip (blank/duplicate)${warns.length?'<br><br>⚠️ '+warns.slice(0,3).join('<br>'):''}`;
-  prog.style.display='block';
-  toast(`✅ ${nC} cases imported!`);
+  const pr=document.getElementById('import-progress');
+  pr.innerHTML=`✅ Import successful!<br>${nC} cases added · ${nCl} new clients · ${sk} rows skipped`;
+  pr.style.display='block';toast(`✅ ${nC} cases imported!`);
 }
 
-window.doExp=type=>{
+// EXPORT
+window.doExport=type=>{
   let h,r,n;
-  if(type==='cases'){h=['Case No','Title','Court','Type','Client','Prev Date','Next Date','Status','Notes','Updated By'];r=CC.map(c=>[c.caseNo,c.title,c.court,c.caseType,c.clientName,c.prevDate,c.nextDate,c.status,c.notes,c.updatedBy]);n='cases';}
-  else if(type==='hearings'){h=['Next Date','Case No','Title','Court','Client','Status'];r=CC.filter(c=>c.nextDate).sort((a,b)=>a.nextDate<b.nextDate?-1:1).map(c=>[c.nextDate,c.caseNo,c.title,c.court,c.clientName,c.status]);n='hearings';}
-  else if(type==='clients'){h=['Name','Phone','Address','Notes'];r=CLC.map(c=>[c.name,c.phone,c.addr,c.notes]);n='clients';}
-  else if(type==='fees'){h=['Date','Case','Amount','Status','Note'];r=FC2.map(f=>{const c=CC.find(ca=>ca.id===f.caseId);return[f.date,c?c.title:'',f.amount,f.status,f.note]});n='fees';}
-  const csv=[h,...r].map(row=>row.map(v=>'"'+String(v||'').replace(/"/g,'""')+'"').join(',')).join('\n');
-  const blob=new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8;'});
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=n+'_'+tStr()+'.csv';a.click();
-  toast('📥 '+n+' export ho raha hai');
+  if(type==='cases'){h=['Case No','Title','Court','Type','Client','Previous Date','Next Date','Status','Notes','Updated By'];r=cases.map(c=>[c.caseNo,c.title,c.court,c.caseType,c.clientName,c.prevDate,c.nextDate,c.status,c.notes,c.updatedBy]);n='cases';}
+  else if(type==='hearings'){h=['Next Date','Case No','Title','Court','Client','Status'];r=cases.filter(c=>c.nextDate).sort((a,b)=>a.nextDate<b.nextDate?-1:1).map(c=>[c.nextDate,c.caseNo,c.title,c.court,c.clientName,c.status]);n='hearings';}
+  else if(type==='clients'){h=['Name','Phone','Address','Notes'];r=clients.map(c=>[c.name,c.phone,c.addr,c.notes]);n='clients';}
+  else{h=['Date','Case','Amount','Status','Note'];r=fees.map(f=>{const c=cases.find(ca=>ca.id===f.caseId);return[f.date,c?c.title:'',f.amount,f.status,f.note]});n='fees';}
+  const csv=[h,...r].map(row=>row.map(val=>'"'+String(val||'').replace(/"/g,'""')+'"').join(',')).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8;'}));a.download=n+'_'+todayStr()+'.csv';a.click();
+  toast(n+' exported successfully');
 };
 
-// ── HELPERS ──
-function tStr(){return new Date().toISOString().split('T')[0];}
-function fmt(ds){if(!ds)return'—';const[y,m,d]=ds.split('-');const mn=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];return parseInt(d)+' '+mn[parseInt(m)-1]+' '+y;}
-window.openOv=id=>document.getElementById(id).classList.add('op');
-window.closeOv=id=>document.getElementById(id).classList.remove('op');
-document.querySelectorAll('.ov').forEach(el=>el.addEventListener('click',e=>{if(e.target===el)el.classList.remove('op');}));
-window.toast=msg=>{const t=document.getElementById('toast');t.textContent=msg;t.classList.add('sh');setTimeout(()=>t.classList.remove('sh'),3000);};
-function showScr(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));const el=document.getElementById(id);if(el)el.classList.add('active');}
-function fErr(c){const m={'auth/user-not-found':'Email registered nahi — pehle Register karein','auth/wrong-password':'Password galat hai','auth/invalid-email':'Email format sahi nahi','auth/email-already-in-use':'Yeh email pehle se registered hai — Login karein','auth/weak-password':'Password 6+ characters ka hona chahiye','auth/invalid-credential':'Email ya password galat hai','auth/too-many-requests':'Zyada attempts — thodi der baad try karein','auth/network-request-failed':'Internet check karein','auth/popup-blocked':'Popup block hua — browser settings check karein','auth/operation-not-allowed':'Firebase mein Email/Password Auth enable karein'};return m[c]||'Error: '+c;}
+// HELPERS
+function v(id){return document.getElementById(id)?.value?.trim()||'';}
+function todayStr(){return new Date().toISOString().split('T')[0];}
+function fmtDate(ds){if(!ds)return'—';const[y,m,d]=ds.split('-');const mn=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];return parseInt(d)+' '+mn[parseInt(m)-1]+' '+y;}
+function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));const el=document.getElementById(id);if(el)el.classList.add('active');}
+function setErr(id,msg){const el=document.getElementById(id);if(el)el.textContent=msg;}
+function setBtnLoading(id,loading){const b=document.getElementById(id);if(!b)return;b.disabled=loading;if(loading)b.textContent='Please wait...';}
+window.toast=msg=>{const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3000);};
+function fbErr(c){const m={'auth/user-not-found':'No account found with this email. Please register first.','auth/wrong-password':'Incorrect password. Please try again.','auth/invalid-email':'Please enter a valid email address.','auth/email-already-in-use':'This email is already registered. Please login.','auth/weak-password':'Password must be at least 6 characters.','auth/invalid-credential':'Incorrect email or password.','auth/too-many-requests':'Too many attempts. Please wait and try again.','auth/network-request-failed':'No internet connection.','auth/popup-blocked':'Popup was blocked. Please allow popups.','auth/operation-not-allowed':'Please enable Email/Password in Firebase Authentication.'};return m[c]||'Error: '+c;}
 </script>
 </body>
 </html>
