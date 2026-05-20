@@ -226,7 +226,9 @@ body{display:flex;flex-direction:column;overflow:hidden}
 .member-status.active{color:var(--green)}
 .member-status.inactive{color:var(--red)}
 
-/* TOGGLE */
+.fee-tabs{display:flex;background:var(--card2);border-radius:10px;padding:3px;margin-bottom:14px;gap:2px}
+.fee-tab{flex:1;padding:9px;border-radius:8px;border:none;background:none;color:var(--text2);font-size:13px;font-weight:500;cursor:pointer;font-family:inherit;transition:all .2s}
+.fee-tab.active{background:var(--card);color:var(--navy);font-weight:600;box-shadow:0 1px 4px rgba(0,0,0,.1)}
 .toggle{position:relative;width:46px;height:26px;flex-shrink:0}
 .toggle input{opacity:0;width:0;height:0;position:absolute}
 .toggle-track{position:absolute;inset:0;background:#ccc;border-radius:26px;cursor:pointer;transition:.25s}
@@ -411,6 +413,13 @@ input:checked+.toggle-track::before{transform:translateX(20px)}
         <span class="page-title">Fee Records</span>
         <button class="add-btn" onclick="openModal('modal-fee')">+ Add Fee</button>
       </div>
+      <div class="search-wrap"><input type="text" id="fee-search-input" placeholder="Search by case or party name..." oninput="renderFees(this.value)"/></div>
+      <div class="filter-tabs">
+        <button class="filter-tab active" onclick="setFeeFilter('all',this)">All Cases</button>
+        <button class="filter-tab" onclick="setFeeFilter('pending',this)">Pending</button>
+        <button class="filter-tab" onclick="setFeeFilter('partial',this)">Partial</button>
+        <button class="filter-tab" onclick="setFeeFilter('clear',this)">Cleared</button>
+      </div>
       <div id="fee-summary"></div>
       <div id="fee-list"></div>
     </div>
@@ -475,7 +484,7 @@ input:checked+.toggle-track::before{transform:translateX(20px)}
     <button class="nav-item" onclick="switchPage('team',this)" id="nav-team" style="display:none">
       <span class="nav-icon">👨‍💼</span><span>Team</span>
     </button>
-    <button class="nav-item" onclick="switchPage('import',this)" id="nav-import">
+    <button class="nav-item" onclick="switchPage('import',this)" id="nav-import" style="display:none">
       <span class="nav-icon">📥</span><span>Import</span>
     </button>
   </nav>
@@ -544,15 +553,48 @@ input:checked+.toggle-track::before{transform:translateX(20px)}
 <!-- FEE MODAL -->
 <div class="modal-overlay" id="modal-fee">
   <div class="modal">
-    <div class="modal-header"><h3>Add Fee Record</h3><button class="modal-close" onclick="closeModal('modal-fee')">✕</button></div>
-    <div class="form-group"><label>Case</label><select id="f-fee-case"><option value="">— Select Case —</option></select></div>
-    <div class="form-row">
-      <div class="form-group"><label>Amount (₹)</label><input type="number" id="f-fee-amt" placeholder="5000" inputmode="numeric"/></div>
-      <div class="form-group"><label>Status</label><select id="f-fee-status"><option value="paid">Paid ✅</option><option value="pending">Pending ⏳</option></select></div>
+    <div class="modal-header"><h3 id="fee-modal-title">Add Fee / Payment</h3><button class="modal-close" onclick="closeModal('modal-fee')">✕</button></div>
+    <div class="fee-tabs">
+      <button class="fee-tab active" id="fee-tab-payment" onclick="switchFeeTab('payment')">💰 Add Payment</button>
+      <button class="fee-tab" id="fee-tab-fixed" onclick="switchFeeTab('fixed')">📋 Set Fixed Fee</button>
     </div>
-    <div class="form-group"><label>Date</label><input type="date" id="f-fee-date"/></div>
-    <div class="form-group"><label>Description</label><input type="text" id="f-fee-note" placeholder="Appearance / Consultation / Advance"/></div>
-    <button class="submit-btn" onclick="saveFee()">Save Fee Record</button>
+    <!-- PAYMENT FORM -->
+    <div id="fee-form-payment">
+      <div class="form-group"><label>Case</label><select id="f-fee-case" onchange="updateFeeBalance()"><option value="">— Select Case —</option></select></div>
+      <!-- Balance display -->
+      <div id="fee-balance-box" style="display:none;background:var(--goldbg);border:1.5px solid #e8c840;border-radius:10px;padding:12px;margin-bottom:12px">
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;text-align:center">
+          <div><div style="font-size:11px;color:var(--text3)">Fixed Fee</div><div style="font-size:16px;font-weight:700;color:var(--navy)" id="bal-fixed">₹0</div></div>
+          <div><div style="font-size:11px;color:var(--text3)">Received</div><div style="font-size:16px;font-weight:700;color:var(--green)" id="bal-paid">₹0</div></div>
+          <div><div style="font-size:11px;color:var(--text3)">Balance</div><div style="font-size:16px;font-weight:700;color:var(--red)" id="bal-due">₹0</div></div>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Amount (₹)</label><input type="number" id="f-fee-amt" placeholder="5000" inputmode="numeric"/></div>
+        <div class="form-group"><label>Type</label>
+          <select id="f-fee-type">
+            <option value="payment">Regular Payment</option>
+            <option value="advance">Advance</option>
+            <option value="extra">Extra Charge</option>
+            <option value="misc">Miscellaneous</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Status</label><select id="f-fee-status"><option value="paid">Paid ✅</option><option value="pending">Pending ⏳</option></select></div>
+        <div class="form-group"><label>Date</label><input type="date" id="f-fee-date"/></div>
+      </div>
+      <div class="form-group"><label>Description / Note</label><input type="text" id="f-fee-note" placeholder="Appearance / Consultation / Advance / Court fee..."/></div>
+      <button class="submit-btn" onclick="saveFee()">Save Payment Record</button>
+    </div>
+    <!-- SET FIXED FEE FORM -->
+    <div id="fee-form-fixed" style="display:none">
+      <div class="info-box blue">Set the total agreed fee for a case. Payments received will be tracked against this amount.</div>
+      <div class="form-group"><label>Case</label><select id="f-fixed-case"><option value="">— Select Case —</option></select></div>
+      <div class="form-group"><label>Fixed / Agreed Fee (₹) *</label><input type="number" id="f-fixed-amt" placeholder="20000" inputmode="numeric"/></div>
+      <div class="form-group"><label>Notes (optional)</label><input type="text" id="f-fixed-note" placeholder="Agreement details..."/></div>
+      <button class="submit-btn" onclick="saveFixedFee()">Set Fixed Fee</button>
+    </div>
   </div>
 </div>
 
@@ -659,7 +701,7 @@ async function startApp(){
   document.getElementById('top-name').textContent=UP.name;
   const rp=document.getElementById('role-pill');rp.textContent=sr?'⭐ Senior':'👤 Junior';rp.className='role-pill '+(sr?'senior':'junior');
   document.getElementById('btn-add-case').style.display=sr?'flex':'none';
-  ['nav-fees','nav-team'].forEach(id=>document.getElementById(id).style.display=sr?'flex':'none');
+  ['nav-fees','nav-team','nav-import'].forEach(id=>document.getElementById(id).style.display=sr?'flex':'none');
   if(sr){document.getElementById('fee-export-card').style.display='block';loadFirmCode();}
   listenData(sr);setSyncDot('ok');
   switchPage('cases',document.getElementById('nav-cases'));
@@ -750,7 +792,14 @@ window.openModal=id=>{
     document.getElementById('f-fee-amt').value='';
     document.getElementById('f-fee-note').value='';
     document.getElementById('f-fee-status').value='paid';
-    document.getElementById('f-fee-case').innerHTML='<option value="">— Select Case —</option>'+cases.map(c=>`<option value="${c.id}">${c.title}</option>`).join('');
+    document.getElementById('f-fee-type').value='payment';
+    document.getElementById('fee-balance-box').style.display='none';
+    const caseOpts='<option value="">— Select Case —</option>'+cases.map(c=>`<option value="${c.id}">${c.title}${c.clientName?' ('+c.clientName+')':''}</option>`).join('');
+    document.getElementById('f-fee-case').innerHTML=caseOpts;
+    document.getElementById('f-fixed-case').innerHTML=caseOpts;
+    document.getElementById('f-fixed-amt').value='';
+    document.getElementById('f-fixed-note').value='';
+    switchFeeTab('payment');
   }
   if(id==='modal-client'){
     document.getElementById('client-modal-title').textContent='Add Client';
@@ -946,29 +995,177 @@ function populateClientSelect(sid,selId){
 }
 
 // FEES
-function renderFees(){
-  const paid=fees.filter(f=>f.status==='paid').reduce((s,f)=>s+Number(f.amount||0),0);
-  const pend=fees.filter(f=>f.status==='pending').reduce((s,f)=>s+Number(f.amount||0),0);
+let feeFilter='all', feeSearch='';
+window.setFeeFilter=(f,btn)=>{feeFilter=f;document.querySelectorAll('#page-fees .filter-tab').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');renderFees();};
+window.renderFees=(s)=>{if(s!==undefined)feeSearch=s;drawFees();};
+
+function getFeesByCaseId(caseId){return fees.filter(f=>f.caseId===caseId);}
+function getFixedFee(caseId){const ff=fees.find(f=>f.caseId===caseId&&f.feeType==='fixed');return ff?Number(ff.amount||0):0;}
+function getPaidTotal(caseId){return fees.filter(f=>f.caseId===caseId&&f.feeType!=='fixed'&&f.status==='paid').reduce((s,f)=>s+Number(f.amount||0),0);}
+function getPendingTotal(caseId){return fees.filter(f=>f.caseId===caseId&&f.feeType!=='fixed'&&f.status==='pending').reduce((s,f)=>s+Number(f.amount||0),0);}
+
+function drawFees(){
+  // Build per-case fee summaries
+  const caseIdsWithFees=[...new Set(fees.map(f=>f.caseId).filter(Boolean))];
+  let caseSummaries=caseIdsWithFees.map(cid=>{
+    const c=cases.find(ca=>ca.id===cid);
+    if(!c)return null;
+    const fixed=getFixedFee(cid),paid=getPaidTotal(cid),pending=getPendingTotal(cid);
+    const balance=fixed>0?(fixed-paid):0;
+    return{cid,case:c,fixed,paid,pending,balance};
+  }).filter(Boolean);
+
+  // Search filter
+  if(feeSearch){
+    const q=feeSearch.toLowerCase();
+    caseSummaries=caseSummaries.filter(s=>(s.case.title||'').toLowerCase().includes(q)||(s.case.clientName||'').toLowerCase().includes(q)||(s.case.caseNo||'').toLowerCase().includes(q));
+  }
+  // Tab filter
+  if(feeFilter==='pending')caseSummaries=caseSummaries.filter(s=>s.pending>0||(s.fixed>0&&s.balance>0));
+  if(feeFilter==='partial')caseSummaries=caseSummaries.filter(s=>s.fixed>0&&s.paid>0&&s.balance>0);
+  if(feeFilter==='clear')caseSummaries=caseSummaries.filter(s=>s.fixed>0&&s.balance<=0);
+
+  // Overall summary banner
+  const totFixed=caseSummaries.reduce((s,x)=>s+x.fixed,0);
+  const totPaid=caseSummaries.reduce((s,x)=>s+x.paid,0);
+  const totPending=caseSummaries.reduce((s,x)=>s+x.pending,0);
+  const totBalance=caseSummaries.reduce((s,x)=>s+x.balance,0);
   document.getElementById('fee-summary').innerHTML=`<div class="fee-banner">
-    <div class="fee-total-label">Total Fees Received</div>
-    <div class="fee-total-amount">₹${paid.toLocaleString('en-IN')}</div>
+    <div class="fee-total-label">Total Received (All Cases)</div>
+    <div class="fee-total-amount">₹${totPaid.toLocaleString('en-IN')}</div>
     <div class="fee-grid">
-      <div class="fee-cell"><div class="fee-cell-val">₹${paid.toLocaleString('en-IN')}</div><div class="fee-cell-label">Received ✅</div></div>
-      <div class="fee-cell"><div class="fee-cell-val">₹${pend.toLocaleString('en-IN')}</div><div class="fee-cell-label">Pending ⏳</div></div>
+      <div class="fee-cell"><div class="fee-cell-val">₹${totFixed.toLocaleString('en-IN')}</div><div class="fee-cell-label">Total Fixed 📋</div></div>
+      <div class="fee-cell"><div class="fee-cell-val">₹${totPaid.toLocaleString('en-IN')}</div><div class="fee-cell-label">Received ✅</div></div>
+      <div class="fee-cell"><div class="fee-cell-val" style="color:#f0d060">₹${totBalance.toLocaleString('en-IN')}</div><div class="fee-cell-label">Balance Due ⚠️</div></div>
+      <div class="fee-cell"><div class="fee-cell-val">₹${totPending.toLocaleString('en-IN')}</div><div class="fee-cell-label">Pending ⏳</div></div>
     </div>
   </div>`;
-  document.getElementById('fee-list').innerHTML=fees.length?fees.sort((a,b)=>b.date>a.date?1:-1).map(f=>{
-    const c=cases.find(ca=>ca.id===f.caseId);
-    return`<div class="fee-item">
-      <div><div style="font-weight:600;font-size:14px">${c?c.title:'Unknown Case'}</div><div style="font-size:12px;color:var(--text2)">${f.note||''} · ${fmtDate(f.date)}</div></div>
-      <div style="text-align:right"><div class="fee-amount ${f.status}">₹${Number(f.amount).toLocaleString('en-IN')}</div><div style="font-size:11px;color:var(--text3)">${f.status==='paid'?'Paid':'Pending'}</div></div>
+
+  if(!caseSummaries.length){
+    document.getElementById('fee-list').innerHTML='<div class="empty-state"><div class="empty-icon">💰</div><p>No fee records found</p></div>';
+    return;
+  }
+
+  document.getElementById('fee-list').innerHTML=caseSummaries.map(s=>{
+    const pct=s.fixed>0?Math.min(100,Math.round(s.paid/s.fixed*100)):0;
+    const casePayments=fees.filter(f=>f.caseId===s.cid&&f.feeType!=='fixed').sort((a,b)=>b.date>a.date?1:-1);
+    const typeLabels={payment:'Payment',advance:'Advance',extra:'Extra Charge',misc:'Misc'};
+    return`<div class="card" style="margin-bottom:12px">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:8px">
+        <div style="flex:1">
+          <div style="font-weight:700;font-size:14px;color:var(--navy)">${s.case.title}</div>
+          <div style="font-size:12px;color:var(--text2);margin-top:2px">${s.case.caseNo?s.case.caseNo+' · ':''}${s.case.clientName||''}</div>
+        </div>
+        <button class="action-btn update" style="font-size:11px;padding:5px 9px;flex:none" onclick="openFeeForCase('${s.cid}')">+ Add</button>
+      </div>
+      ${s.fixed>0?`
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:10px;text-align:center">
+        <div style="background:var(--card2);border-radius:8px;padding:8px">
+          <div style="font-size:11px;color:var(--text3)">Fixed Fee</div>
+          <div style="font-size:14px;font-weight:700;color:var(--navy)">₹${s.fixed.toLocaleString('en-IN')}</div>
+        </div>
+        <div style="background:var(--greenbg);border-radius:8px;padding:8px">
+          <div style="font-size:11px;color:var(--green)">Received</div>
+          <div style="font-size:14px;font-weight:700;color:var(--green)">₹${s.paid.toLocaleString('en-IN')}</div>
+        </div>
+        <div style="background:${s.balance>0?'var(--redbg)':'var(--greenbg)'};border-radius:8px;padding:8px">
+          <div style="font-size:11px;color:${s.balance>0?'var(--red)':'var(--green)'}">Balance</div>
+          <div style="font-size:14px;font-weight:700;color:${s.balance>0?'var(--red)':'var(--green)'}">₹${s.balance.toLocaleString('en-IN')}</div>
+        </div>
+      </div>
+      <div style="background:var(--card2);border-radius:6px;height:8px;margin-bottom:8px;overflow:hidden">
+        <div style="height:100%;width:${pct}%;background:${pct>=100?'var(--green)':pct>=50?'var(--gold)':'var(--red)'};border-radius:6px;transition:width .3s"></div>
+      </div>
+      <div style="font-size:11px;color:var(--text3);text-align:right;margin-bottom:8px">${pct}% received</div>`
+      :`<div class="info-box orange" style="margin-bottom:8px;font-size:12px">⚠️ Fixed fee not set — <span style="cursor:pointer;text-decoration:underline" onclick="openFixedFeeForCase('${s.cid}')">Set now</span></div>`}
+      ${s.pending>0?`<div style="background:var(--orangebg);border-radius:6px;padding:6px 10px;font-size:12px;color:var(--orange);margin-bottom:8px">⏳ Pending: ₹${s.pending.toLocaleString('en-IN')}</div>`:''}
+      ${casePayments.length?`<div style="border-top:1px solid var(--border);padding-top:8px">
+        ${casePayments.slice(0,3).map(f=>`<div class="fee-item" style="margin-bottom:6px;padding:8px 10px">
+          <div><div style="font-size:13px;font-weight:600">${f.note||typeLabels[f.paymentType]||'Payment'}</div><div style="font-size:11px;color:var(--text3)">${fmtDate(f.date)} · ${f.paymentType?typeLabels[f.paymentType]:'—'}</div></div>
+          <div style="text-align:right"><div class="fee-amount ${f.status}">₹${Number(f.amount).toLocaleString('en-IN')}</div><div style="font-size:10px;color:var(--text3)">${f.status==='paid'?'✅ Paid':'⏳ Pending'}</div></div>
+        </div>`).join('')}
+        ${casePayments.length>3?`<div style="font-size:12px;color:var(--blue);text-align:center;padding:4px;cursor:pointer" onclick="viewAllPayments('${s.cid}')">View all ${casePayments.length} payments ›</div>`:''}
+      </div>`:''}
     </div>`;
-  }).join(''):'<div class="empty-state"><div class="empty-icon">💰</div><p>No fee records yet</p></div>';
+  }).join('');
 }
+
+window.switchFeeTab=(tab)=>{
+  document.getElementById('fee-form-payment').style.display=tab==='payment'?'block':'none';
+  document.getElementById('fee-form-fixed').style.display=tab==='fixed'?'block':'none';
+  document.querySelectorAll('.fee-tab').forEach(b=>b.classList.remove('active'));
+  document.getElementById('fee-tab-'+tab).classList.add('active');
+};
+
+// Auto calculate balance when case changes
+window.updateFeeBalance=()=>{
+  const cid=document.getElementById('f-fee-case').value;
+  const box=document.getElementById('fee-balance-box');
+  if(!cid){box.style.display='none';return;}
+  const fixed=getFixedFee(cid),paid=getPaidTotal(cid),balance=fixed>0?fixed-paid:0;
+  if(fixed>0){
+    document.getElementById('bal-fixed').textContent='₹'+fixed.toLocaleString('en-IN');
+    document.getElementById('bal-paid').textContent='₹'+paid.toLocaleString('en-IN');
+    document.getElementById('bal-due').textContent='₹'+Math.max(0,balance).toLocaleString('en-IN');
+    box.style.display='block';
+  }else{box.style.display='none';}
+};
+
+window.openFeeForCase=(cid)=>{
+  openModal('modal-fee');
+  switchFeeTab('payment');
+  setTimeout(()=>{
+    const sel=document.getElementById('f-fee-case');
+    sel.value=cid;updateFeeBalance();
+  },50);
+};
+window.openFixedFeeForCase=(cid)=>{
+  openModal('modal-fee');
+  switchFeeTab('fixed');
+  setTimeout(()=>{document.getElementById('f-fixed-case').value=cid;},50);
+};
+
+window.saveFixedFee=async()=>{
+  const cid=document.getElementById('f-fixed-case').value;
+  const amt=document.getElementById('f-fixed-amt').value;
+  const note=document.getElementById('f-fixed-note').value;
+  if(!cid){toast('Please select a case');return;}
+  if(!amt||isNaN(amt)||Number(amt)<=0){toast('Please enter a valid amount');return;}
+  // Remove old fixed fee entry if any
+  const existing=fees.find(f=>f.caseId===cid&&f.feeType==='fixed');
+  if(existing){await updateDoc(doc(db,'firms',FID,'fees',existing.id),{amount:amt,note:note,updatedAt:serverTimestamp()});}
+  else{await addDoc(collection(db,'firms',FID,'fees'),{caseId:cid,amount:amt,feeType:'fixed',status:'fixed',date:todayStr(),note:note||'Fixed Fee Agreement',createdAt:serverTimestamp()});}
+  closeModal('modal-fee');toast('✅ Fixed fee set successfully');
+};
+
 window.saveFee=async()=>{
-  const amt=v('f-fee-amt');if(!amt){toast('Amount is required');return;}
-  await addDoc(collection(db,'firms',FID,'fees'),{caseId:v('f-fee-case'),amount:amt,status:document.getElementById('f-fee-status').value,date:v('f-fee-date'),note:v('f-fee-note'),createdAt:serverTimestamp()});
-  closeModal('modal-fee');toast('✅ Fee record saved');
+  const amt=document.getElementById('f-fee-amt').value;
+  if(!amt){toast('Amount is required');return;}
+  const cid=document.getElementById('f-fee-case').value;
+  const payType=document.getElementById('f-fee-type').value;
+  await addDoc(collection(db,'firms',FID,'fees'),{caseId:cid,amount:amt,feeType:'payment',paymentType:payType,status:document.getElementById('f-fee-status').value,date:document.getElementById('f-fee-date').value,note:document.getElementById('f-fee-note').value,createdAt:serverTimestamp()});
+  closeModal('modal-fee');toast('✅ Payment recorded');
+};
+
+window.viewAllPayments=(cid)=>{
+  const c=cases.find(x=>x.id===cid);
+  const casePayments=fees.filter(f=>f.caseId===cid&&f.feeType!=='fixed').sort((a,b)=>b.date>a.date?1:-1);
+  const fixed=getFixedFee(cid),paid=getPaidTotal(cid),balance=fixed-paid;
+  const typeLabels={payment:'Payment',advance:'Advance',extra:'Extra Charge',misc:'Misc'};
+  document.getElementById('detail-content').innerHTML=`
+  <div class="modal-header"><h3 style="font-size:15px;flex:1">💰 ${c?c.title:'Case'}</h3><button class="modal-close" onclick="closeModal('modal-detail')">✕</button></div>
+  ${fixed>0?`<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:14px;text-align:center">
+    <div style="background:var(--card2);border-radius:8px;padding:10px"><div style="font-size:11px;color:var(--text3)">Fixed Fee</div><div style="font-size:16px;font-weight:700">₹${fixed.toLocaleString('en-IN')}</div></div>
+    <div style="background:var(--greenbg);border-radius:8px;padding:10px"><div style="font-size:11px;color:var(--green)">Received</div><div style="font-size:16px;font-weight:700;color:var(--green)">₹${paid.toLocaleString('en-IN')}</div></div>
+    <div style="background:${balance>0?'var(--redbg)':'var(--greenbg)'};border-radius:8px;padding:10px"><div style="font-size:11px;color:${balance>0?'var(--red)':'var(--green)'}">Balance</div><div style="font-size:16px;font-weight:700;color:${balance>0?'var(--red)':'var(--green)'}">₹${Math.max(0,balance).toLocaleString('en-IN')}</div></div>
+  </div>`:''}
+  <div style="font-weight:600;font-size:13px;color:var(--navy);margin-bottom:8px">All Payments (${casePayments.length})</div>
+  ${casePayments.map(f=>`<div class="fee-item" style="margin-bottom:8px">
+    <div><div style="font-size:13px;font-weight:600">${f.note||'Payment'}</div><div style="font-size:11px;color:var(--text3)">${fmtDate(f.date)} · ${typeLabels[f.paymentType]||'Payment'}</div></div>
+    <div style="text-align:right"><div class="fee-amount ${f.status}">₹${Number(f.amount).toLocaleString('en-IN')}</div><div style="font-size:10px;color:var(--text3)">${f.status==='paid'?'✅ Paid':'⏳ Pending'}</div></div>
+  </div>`).join('')}
+  <div style="height:8px"></div>`;
+  document.getElementById('modal-detail').classList.add('open');
 };
 
 // TEAM
